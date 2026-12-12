@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hari Ini Gimana?</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{background:#fdf2f4;color:#333;min-height:100vh;padding:20px;display:flex;justify-content:center}
+.wrap{width:100%;max-width:460px}
+.top{text-align:center;padding:24px 0 12px}
+.top small{color:#a07a84;letter-spacing:1px}
+.top h1{font-size:26px;margin:8px 0;color:#5b2a35;font-weight:700}
+.top p{color:#777;line-height:1.6;font-size:14px}
+.card{background:#fff;border:1px solid #f3d9de;border-radius:20px;padding:20px;margin-top:14px}
+.card h2{font-size:17px;margin-bottom:6px}
+.card p{font-size:14px;line-height:1.6;color:#666}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+button{border:0;cursor:pointer;border-radius:14px;padding:14px;font-size:14px;font-weight:600}
+.mood{background:#fff;border:1px solid #eee5e7;padding:16px;text-align:left}
+.mood span{font-size:22px;display:block;margin-bottom:6px}
+.mood b{display:block;color:#444}
+.mood i{font-style:normal;color:#999;font-size:12px}
+.mood.active{background:#5b2a35;color:#fff;border-color:#5b2a35}
+.mood.active b,.mood.active i{color:#fff}
+#hasil{display:none}
+textarea,input{width:100%;border:1px solid #e8d5d9;border-radius:12px;padding:12px;font-size:14px;outline:none;margin-top:10px}
+textarea{height:90px;resize:none}
+.btn-main{background:#5b2a35;color:#fff;width:100%;padding:13px;margin-top:12px}
+.btn-soft{background:#f7e9ec;color:#5b2a35;width:100%;padding:12px;margin-top:8px}
+.small{font-size:12px;color:#999;line-height:1.6;margin-top:12px;text-align:center}
+.chip{display:inline-block;background:#f7e9ec;color:#5b2a35;padding:6px 10px;border-radius:99px;font-size:12px;margin:4px 4px 0 0}
+.hadiah{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<small>UNTUK KAMU</small>
+<h1>Hari ini gimana?</h1>
+<p>Jujur aja. Mau senang, capek, sedih, atau lagi kesal, di sini tempatnya.</p>
+</div>
+<div class="card">
+<h2>Pilih yang paling terasa hari ini</h2>
+<p>Tekan salah satu, nanti muncul yang sesuai.</p>
+<div class="grid">
+<button class="mood" onclick="pilih('senang',this)"><span>🙂</span><b>Senang</b><i>Hari ini lagi baik</i></button>
+<button class="mood" onclick="pilih('capek',this)"><span>😮‍💨</span><b>Capek</b><i>Butuh istirahat</i></button>
+<button class="mood" onclick="pilih('sedih',this)"><span>😔</span><b>Sedih</b><i>Pengen cerita</i></button>
+<button class="mood" onclick="pilih('kesel',this)"><span>😤</span><b>Kesal</b><i>Lagi bete</i></button>
+</div>
+</div>
+<div class="card" id="hasil">
+<h2 id="judul"></h2>
+<p id="teks"></p>
+<div id="extra"></div>
+<textarea id="curhat" placeholder="Tulis di sini kalau mau cerita..."></textarea>
+<button class="btn-main" onclick="kirim()">Kirim</button>
+<p class="small" id="notif"></p>
+</div>
+<div class="card">
+<h2>Kotak acak</h2>
+<p>Kalau lagi butuh kalimat yang menenangkan, tekan ini.</p>
+<button class="btn-soft" onclick="acak()">Tampilkan satu kalimat</button>
+<p id="kalimat" style="margin-top:12px;font-size:14px;line-height:1.6;color:#5b2a35"></p>
+</div>
+<div class="card">
+<h2>Udah makan?</h2>
+<p>Hal kecil, tapi penting.</p>
+<div class="grid">
+<button class="btn-soft" onclick="makan('udah')">Udah</button>
+<button class="btn-soft" onclick="makan('belum')">Belum</button>
+</div>
+<p id="makanHasil" style="margin-top:10px;font-size:14px;color:#666"></p>
+</div>
+<div class="card">
+<h2>Surat yang dikunci</h2>
+<p>Jawab 1 pertanyaan untuk membuka.</p>
+<p style="margin-top:8px"><b>Tempat pertama kita ketemu di mana?</b></p>
+<input id="jawaban" placeholder="Tulis jawaban kamu...">
+<button class="btn-main" onclick="bukaSurat()">Buka surat</button>
+<div id="surat" class="hadiah">
+<p style="margin-top:14px;line-height:1.8">Terima kasih sudah mau jujur hari ini. Tidak harus selalu kuat. Kalau capek, istirahat. Kalau sedih, cerita. Aku di sini, tidak ke mana-mana.</p>
+<p style="margin-top:8px;color:#999;font-size:13px">- Dari aku</p>
+</div>
+</div>
+<p class="small">Apapun jawabanmu hari ini, tetap sama. Besok buka lagi kalau mau.</p>
+</div>
+<script>
+const data={
+senang:{judul:"Senang ya hari ini?",teks:"Bagus. Ceritakan apa yang bikin senang, aku ikut senang dengarnya.",extra:""},
+capek:{judul:"Capek ya?",teks:"Tidak apa-apa istirahat dulu. Tidak harus menyelesaikan semua hari ini.",extra:"<span class='chip'>Istirahat 10 menit</span><span class='chip'>Minum air</span><span class='chip'>Jangan dipaksa</span>"},
+sedih:{judul:"Sini cerita.",teks:"Kamu tidak harus kuat terus. Di sini aman untuk jujur.",extra:""},
+kesel:{judul:"Lagi kesal ya?",teks:"Wajar. Kalau kesalnya sama aku, tulis saja di sini. Aku baca.",extra:"<button class='btn-soft' onclick='hibur()'>Coba hibur aku</button><p id='hiburHasil' style='margin-top:10px'></p>"}
+};
+function pilih(k,el){document.querySelectorAll('.mood').forEach(b=>b.classList.remove('active'));el.classList.add('active');const d=data[k];document.getElementById('hasil').style.display='block';document.getElementById('judul').innerText=d.judul;document.getElementById('teks').innerText=d.teks;document.getElementById('extra').innerHTML=d.extra;document.getElementById('notif').innerText='';document.getElementById('hasil').scrollIntoView({behavior:'smooth'});}
+function kirim(){const v=document.getElementById('curhat').value.trim();if(!v){document.getElementById('notif').innerText='Tulis dulu ya, baru kirim.';return;}document.getElementById('notif').innerText='Sudah terkirim. Terima kasih sudah cerita. Aku baca baik-baik.';document.getElementById('curhat').value='';}
+const kalimatList=["Pelan-pelan saja. Tidak harus selesai hari ini.","Kamu sudah sejauh ini, itu bukan hal kecil.","Capek itu wajar. Istirahat bukan berarti menyerah.","Kamu berhak merasa apa yang kamu rasakan.","Hari yang berat bukan berarti kamu gagal.","Tidak apa-apa tidak selalu baik-baik saja."];
+function acak(){const r=kalimatList[Math.floor(Math.random()*kalimatList.length)];document.getElementById('kalimat').innerText=r;}
+function makan(v){document.getElementById('makanHasil').innerText=v==='udah'?"Bagus. Jaga diri baik-baik ya.":"Makan dulu ya. Jangan sampai telat makan.";}
+function hibur(){document.getElementById('hiburHasil').innerText="Kamu itu kayak WiFi. Kalau jauh dikit, sinyal hati aku langsung lemah.";}
+function bukaSurat(){const j=document.getElementById('jawaban').value.trim();if(!j){alert('Isi jawaban dulu ya.');return;}document.getElementById('surat').style.display='block';}
+</script>
+</body>
+</html>
