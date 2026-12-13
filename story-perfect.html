@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>SYSTEM BREACH</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#00ff41;font-family:monospace;overflow:hidden;height:100vh}
+canvas{position:fixed;inset:0;z-index:0}
+.wrap{position:relative;z-index:2;height:100vh;padding:14px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;font-size:10px;opacity:.8}
+h1{font-size:34px;line-height:1;margin-top:14px;text-shadow:0 0 15px #00ff41}
+h1 span{font-size:26px;display:block}
+.targetBox{margin-top:12px;border:1px solid #00ff41;padding:10px;text-align:center;font-size:18px;font-weight:900;letter-spacing:1px;background:rgba(0,255,65,.08)}
+.info{display:flex;gap:8px;margin-top:10px;font-size:11px}
+.info div{border:1px solid #00ff41;padding:6px 8px;flex:1;text-align:center}
+.bar{height:26px;border:1px solid #00ff41;margin-top:10px;display:flex;overflow:hidden}
+.fill{width:0%;background:#00ff41}
+.persen{width:90px;display:flex;align-items:center;justify-content:center;background:#000;font-weight:900;font-size:18px}
+#ketik{background:rgba(0,20,0,.88);border:1px solid #00ff41;margin-top:10px;flex:1;padding:12px;font-size:13px;line-height:1.7;overflow:hidden;white-space:pre-wrap;word-break:break-all}
+#acak{margin-top:8px;height:20px;overflow:hidden;font-size:13px;letter-spacing:1px;color:#7dff9a;white-space:nowrap}
+#acak2{margin-top:2px;height:20px;overflow:hidden;font-size:13px;letter-spacing:1px;color:#00ff41;opacity:.6;white-space:nowrap}
+.cursor{display:inline-block;width:9px;height:14px;background:#00ff41;animation:blink .6s infinite;vertical-align:middle}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btns button{flex:1;background:#00ff41;color:#000;border:none;padding:12px;font-weight:900;font-size:13px;border-radius:8px}
+.btns button.b2{background:#111;color:#00ff41;border:1px solid #00ff41}
+.foot{text-align:center;font-size:7px;opacity:.2;margin-top:6px}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="wrap">
+<div class="top"><span>SESSION: HX-99281 | INFINITE</span><span>● LIVE <span id="jam">00:00:00</span></span></div>
+<h1>SYSTEM BREACH<span>ACCESS GRANTED - LOOPING</span></h1>
+<div class="targetBox">🎯 TARGET: <span id="namaTarget">LOADING...</span></div>
+<div class="info"><div id="paket">PACKETS: 0</div><div id="speed">SPEED: 1.2 GB/s</div><div id="suaraTxt">SOUND: ON</div></div>
+<div class="bar"><div class="fill" id="fill"></div><div class="persen" id="persen">0%</div></div>
+<div id="ketik"></div>
+<div id="acak"></div>
+<div id="acak2"></div>
+<div class="btns">
+<button onclick="bukaFull()">⛶ FULLSCREEN</button>
+<button class="b2" onclick="toggleSuara()" id="btnSuara">🔊 SUARA: ON</button>
+</div>
+<div class="foot">SIMULATION FOR CONTENT</div>
+</div>
+<script>
+let nama = prompt("Masukin nama target buat Story:", "BUDI");
+if(!nama || nama.trim()=="") nama="TARGET";
+nama=nama.toUpperCase();
+document.getElementById("namaTarget").innerText=nama;
+let suaraOn=true;
+let audioCtx=null;
+function bip(){
+if(!suaraOn) return;
+try{
+if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+let o=audioCtx.createOscillator(), g=audioCtx.createGain();
+o.type="square"; o.frequency.value=900+Math.random()*600;
+g.gain.value=0.02;
+o.connect(g); g.connect(audioCtx.destination);
+o.start(); o.stop(audioCtx.currentTime+0.03);
+}catch(e){}
+}
+function toggleSuara(){
+suaraOn=!suaraOn;
+document.getElementById("btnSuara").innerText=suaraOn?"🔊 SUARA: ON":"🔇 SUARA: OFF";
+document.getElementById("suaraTxt").innerText=suaraOn?"SOUND: ON":"SOUND: OFF";
+}
+function bukaFull(){
+let el=document.documentElement;
+if(el.requestFullscreen) el.requestFullscreen();
+else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+}
+let detik=0;
+setInterval(()=>{
+detik++;
+let h=String(Math.floor(detik/3600)).padStart(2,"0");
+let m=String(Math.floor(detik/60)%60).padStart(2,"0");
+let s=String(detik%60).padStart(2,"0");
+document.getElementById("jam").innerText=h+":"+m+":"+s;
+document.getElementById("paket").innerText="PACKETS: "+(detik*124+Math.floor(Math.random()*50));
+document.getElementById("speed").innerText="SPEED: "+(0.8+Math.random()*1.5).toFixed(1)+" GB/s";
+},1000);
+let cv=document.getElementById("bg"),ctx=cv.getContext("2d");
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener("resize",rs);
+let ch="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$%&@!?<>01アイウエオ";
+let cols=Math.floor(innerWidth/12),drops=Array(cols).fill(0);
+setInterval(()=>{
+ctx.fillStyle="rgba(0,0,0,0.08)";ctx.fillRect(0,0,cv.width,cv.height);
+ctx.fillStyle="#00ff41";ctx.font="13px monospace";
+for(let i=0;i<drops.length;i++){
+ctx.fillText(ch[Math.floor(Math.random()*ch.length)],i*12,drops[i]*12);
+if(drops[i]*12>innerHeight && Math.random()>0.97) drops[i]=0; drops[i]++;
+}},30);
+function acakPanjang(){let s="";for(let i=0;i<80;i++) s+=ch[Math.floor(Math.random()*ch.length)]; return s;}
+setInterval(()=>{document.getElementById("acak").innerText=acakPanjang();},70);
+setInterval(()=>{document.getElementById("acak2").innerText=acakPanjang();},90);
+let base=[
+"> Initializing exploit for "+nama+"...",
+"> Bypassing firewall FW-447... OK",
+"> Escalating to ROOT... GRANTED",
+"> Injecting payload 0x7F3B92...",
+"> Decrypting database of "+nama+"... SUCCESS",
+"> Downloading packets from "+nama+"...",
+"> IP Trace 192.168.13.77 -> "+nama+" LOCKED",
+"> Ghost protocol ON - Stealth active",
+"> Scanning ports 22, 80, 443, 8080...",
+"> Brute force password "+nama+"... FOUND",
+"> Uploading persistence payload...",
+"> Clearing logs... DONE",
+"> Re-injecting exploit... LOOP #",
+];
+let box=document.getElementById("ketik");
+let li=0, ci=0, loop=1;
+function ketik(){
+let line=base[li];
+if(line.includes("LOOP #")) line=line+loop;
+if(ci<=line.length){
+let semua=[];
+for(let k=0;k<li;k++){let l=base[k]; if(l.includes("LOOP #")) l=l+loop; semua.push(l);}
+semua.push(line.slice(0,ci));
+box.innerText=semua.join("\n");
+box.innerHTML+='<span class="cursor"></span>';
+box.scrollTop=99999;
+ci++;
+if(Math.random()>0.5) bip();
+let persen=Math.floor(((li+1)/base.length)*100);
+document.getElementById("fill").style.width=persen+"%";
+document.getElementById("persen").innerText=persen+"%";
+setTimeout(ketik,22);
+} else {
+li++; ci=0;
+if(li>=base.length){li=0; loop++; box.innerHTML=""; document.getElementById("fill").style.width="0%"; document.getElementById("persen").innerText="0%";}
+setTimeout(ketik,300);
+}
+}
+ketik();
+</script>
+</body>
+  </html>
