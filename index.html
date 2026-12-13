@@ -2,30 +2,33 @@
 <html lang="id">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buat Fia 💛</title>
+<title>Buat Sayang 💛</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-body{background:#0f0f12;color:#e8e8e8;font-family:Georgia,serif;line-height:1.9;overflow-x:hidden;}
-.top{padding:35px 25px 15px;text-align:center;background:linear-gradient(180deg,#1a1a22,#0f0f12);}
+body{background:#0f0f12;color:#e8e8e8;font-family:Georgia,serif;line-height:2;overflow-x:hidden;}
+.top{padding:40px 25px 15px;text-align:center;background:linear-gradient(180deg,#1a1a22,#0f0f12);}
 .top small{letter-spacing:3px;color:#a0a0a0;font-size:11px;}
-.top h1{font-size:30px;font-weight:normal;margin:10px 0;line-height:1.4;}
+.top h1{font-size:30px;font-weight:normal;margin:12px 0;line-height:1.4;}
 .top h1 span{color:#f5c86e;}
+.top p{font-size:15.5px;color:#c8c8c8;max-width:600px;margin:10px auto;}
 .scene{height:145px;display:flex;justify-content:center;align-items:center;}
 .moon3d{width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #fff8d6, #f5c86e 55%, #d9a441 100%);box-shadow:0 20px 40px rgba(245,200,110,0.35);position:relative;animation:floatY 5s ease-in-out infinite;}
 .face{position:absolute;top:34px;left:0;right:0;text-align:center;font-size:20px;letter-spacing:4px;}
 @keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
-.card{max-width:650px;margin:20px auto;background:#17171d;border:1px solid #26262e;border-radius:16px;padding:28px;}
-.card h2{font-size:17px;font-weight:normal;color:#f5c86e;margin-bottom:12px;}
-.card p{font-size:15.5px;color:#d8d8d8;margin-bottom:12px;}
+.card{max-width:650px;margin:20px auto;background:#17171d;border:1px solid #26262e;border-radius:16px;padding:30px 28px;}
+.card h2{font-size:17px;font-weight:normal;color:#f5c86e;margin-bottom:14px;}
+.card p{font-size:15.5px;color:#d8d8d8;margin-bottom:14px;}
 .card p b{color:#fff;}
 .moodBtn{border:1px solid #333;background:#1e1e26;color:#ddd;padding:12px 10px;border-radius:12px;cursor:pointer;font-size:13px;font-family:sans-serif;width:23%;}
 .moodBtn.active{background:#f5c86e;color:#111;}
-.letterBox{background:#1e1e26;border:1px dashed #f5c86e88;border-radius:14px;padding:20px;margin-top:15px;display:none;}
+.letterBox{background:#1e1e26;border:1px dashed #f5c86e88;border-radius:14px;padding:22px;margin-top:15px;display:none;}
 .bigBtn{background:#f5c86e;color:#111;border:none;padding:14px;width:100%;border-radius:12px;font-weight:bold;cursor:pointer;font-family:sans-serif;margin-top:12px;}
 .capeBtn{background:#ff5a5a;color:white;border:none;padding:16px 22px;border-radius:14px;font-size:15px;font-weight:bold;width:100%;max-width:650px;margin:18px auto 0;display:block;cursor:pointer;font-family:sans-serif;}
 .capeBtn small{display:block;font-weight:normal;font-size:12px;opacity:0.9;margin-top:4px;}
 textarea{width:100%;background:#1e1e26;border:1px solid #333;color:#fff;padding:14px;border-radius:12px;font-family:Georgia,serif;font-size:15px;min-height:90px;outline:none;resize:none;}
-.chatBox{background:#1e1e26;border-radius:12px;padding:16px;margin-top:12px;display:none;}
+.chatBox{background:#1e1e26;border-radius:12px;padding:18px;margin-top:12px;display:none;line-height:1.9;}
+.cmdBtn{border:1px solid #333;background:#1e1e26;color:#f5c86e;padding:8px 12px;border-radius:20px;cursor:pointer;font-size:12px;font-family:sans-serif;margin:4px 3px;}
+.cmdBtn:hover{background:#f5c86e;color:#111;}
 .bubbleArea{height:180px;background:#0f0f12;border:1px solid #26262e;border-radius:14px;position:relative;overflow:hidden;margin-top:12px;}
 .bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%, #ffffffaa, #f5c86e55);border:1px solid #ffffff44;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;animation:naik 6s linear forwards;}
 @keyframes naik{from{transform:translateY(180px);}to{transform:translateY(-80px);}}
@@ -39,8 +42,9 @@ textarea{width:100%;background:#1e1e26;border:1px solid #333;color:#fff;padding:
 .makananHasil h3{color:#f5c86e;font-size:22px;margin-bottom:5px;}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99;overflow-y:auto;padding:20px 15px;}
 .popup{max-width:650px;margin:20px auto;background:#15151a;border:1px solid #ff5a5a55;border-radius:20px;padding:30px 26px;}
+.popup p{font-size:15.5px;margin-bottom:14px;}
 .closeBtn{background:#f5c86e;color:#111;border:none;padding:13px;width:100%;border-radius:10px;font-weight:bold;margin-top:10px;cursor:pointer;font-family:sans-serif;}
-.footer{text-align:center;padding:30px;color:#777;font-size:12px;}
+.footer{text-align:center;padding:30px;color:#777;font-size:12px;line-height:1.8;}
 .streak{font-size:13px;color:#f5c86e;font-family:sans-serif;margin-top:10px;}
 </style>
 </head>
@@ -49,86 +53,116 @@ textarea{width:100%;background:#1e1e26;border:1px solid #333;color:#fff;padding:
 <div class="top">
 <small>KHUSUS BUAT SATU ORANG</small>
 <div class="scene"><div class="moon3d"><div class="face">- ᴗ -</div></div></div>
-<h1>Hai, <span>Fia</span>.<br>Cape itu wajar.<br>Gak harus selalu kuat.</h1>
-<p>Web ini gue bikin khusus buat kamu, Fia. Bukan buat siapa-siapa. Cuma buat nemenin kamu pulang kerja.</p>
-<p class="streak" id="streakText">🔥 Fia udah mampir hari ini. Besok mampir lagi ya.</p>
-<button class="capeBtn" onclick="openCape()">Fia Cape Banget Hari Ini 😮‍💨<small>Klik ini kalau hari ini bener-bener berat, Fia</small></button>
+<h1>Hai, <span>Sayang</span>.<br>Cape itu wajar.<br>Gak harus selalu kuat.</h1>
+<p>Web ini dibuat bukan buat nyuruh kamu semangat. Bukan buat ceramah. Cuma buat nemenin kamu di hari-hari yang rasanya berat, tapi kamu tetap jalanin juga tanpa banyak cerita ke siapa-siapa.</p>
+<p>Kalau kamu lagi buka ini, berarti hari ini lumayan menguras ya. Gak apa-apa. Di sini kamu gak perlu pura-pura baik-baik aja. Baca pelan-pelan aja. Gak ada yang buru-buru.</p>
+<p class="streak" id="streakText">🔥 Sayang udah mampir hari ini. Besok mampir lagi ya.</p>
+<button class="capeBtn" onclick="openCape()">Sayang Cape Banget Hari Ini 😮‍💨<small>Klik ini kalau hari ini bener-bener berat</small></button>
 </div>
 
 <div class="card">
-<h2>01 — HARI INI FIA GIMANA?</h2>
-<p>Pilih yang paling jujur, Fia. Gak usah yang bagus-bagus.</p>
+<h2>01 — HARI INI SAYANG GIMANA?</h2>
+<p>Pilih yang paling jujur. Gak usah dipilih yang keliatan baik. Di sini gak ada yang nilai kamu. Kalau cape, bilang cape. Kalau lagi seneng, bilang seneng. Semua perasaan kamu valid.</p>
 <div style="display:flex;justify-content:space-between;gap:6px;">
 <button class="moodBtn" onclick="setMood(this,'cape')">😮‍💨<br>Cape Banget</button>
 <button class="moodBtn" onclick="setMood(this,'lumayan')">😐<br>Lumayan</button>
 <button class="moodBtn" onclick="setMood(this,'baik')">🙂<br>Baik</button>
 <button class="moodBtn" onclick="setMood(this,'seneng')">😊<br>Lagi Seneng</button>
 </div>
-<div id="moodHasil" style="margin-top:15px;background:#1e1e26;border-radius:12px;padding:16px;display:none;"></div>
+<div id="moodHasil" style="margin-top:15px;background:#1e1e26;border-radius:12px;padding:18px;display:none;"></div>
 </div>
 
 <div class="card">
-<h2>02 — SURAT BUAT FIA ✉️</h2>
-<p>Setiap hari ada surat baru buat Fia. Pencet buat buka surat hari ini.</p>
-<button class="bigBtn" onclick="bukaSurat()">Buka Surat Buat Fia</button>
+<h2>02 — SURAT BUAT SAYANG ✉️</h2>
+<p>Kadang ada hal-hal yang susah diomongin langsung. Makanya ditulis aja di sini. Setiap surat beda. Pencet kalau kamu pengen dibacain sesuatu yang tenang malam ini.</p>
+<button class="bigBtn" onclick="bukaSurat()">Buka Surat Buat Sayang</button>
 <div class="letterBox" id="suratBox"><p id="suratText"></p><small id="suratKe" style="color:#aaa;"></small></div>
 </div>
 
 <div class="card">
-<h2>03 — FIA, CERITA AJA DI SINI 💬</h2>
-<p>Tulis apa yang Fia rasain hari ini. Gak dikirim ke mana-mana. Cuma kesimpen di HP Fia. Aman.</p>
-<textarea id="curhatInput" placeholder="Contoh: Fia hari ini cape banget, kerjaan numpuk..."></textarea>
+<h2>03 — CERITA AJA DI SINI + PERINTAH 💬</h2>
+<p>Tulis apa yang kamu rasain. Atau kalau bingung mau nulis apa, pencet aja tombol perintah di bawah. Ini gak dikirim ke mana-mana. Cuma ada di HP kamu. Aman.</p>
+<textarea id="curhatInput" placeholder="Contoh: hari ini cape banget, kerjaan numpuk... atau ketik /peluk, /cape, /kangen..."></textarea>
+<div style="text-align:center;margin-top:10px;">
+<button class="cmdBtn" onclick="jalankanPerintah('/peluk')">/peluk</button>
+<button class="cmdBtn" onclick="jalankanPerintah('/cape')">/cape</button>
+<button class="cmdBtn" onclick="jalankanPerintah('/kangen')">/kangen</button>
+<button class="cmdBtn" onclick="jalankanPerintah('/sedih')">/sedih</button>
+<button class="cmdBtn" onclick="jalankanPerintah('/seneng')">/seneng</button>
+<button class="cmdBtn" onclick="jalankanPerintah('/kesel')">/kesel</button>
+<button class="cmdBtn" onclick="jalankanPerintah('/surat')">/surat</button>
+<button class="cmdBtn" onclick="jalankanPerintah('/makan')">/makan</button>
+<button class="cmdBtn" onclick="jalankanPerintah('/napas')">/napas</button>
+<button class="cmdBtn" onclick="jalankanPerintah('/tidur')">/tidur</button>
+</div>
 <button class="bigBtn" onclick="kirimCurhat()">Kirim Cerita</button>
 <div class="chatBox" id="chatBalas"></div>
+<p style="font-size:12px;color:#888;margin-top:10px;">Coba ketik: <b>/peluk, /cape, /kangen, /sedih, /seneng, /kesel, /surat, /makan, /napas, /tidur</b> — tiap perintah ada balasan beda.</p>
 </div>
 
 <div class="card">
-<h2>04 — PECAHIN GELEMBUNG NYA, FIA 🫧</h2>
-<p>Lagi penat? Pencet gelembung yang naik. Gak ada skor, gak ada kalah. Cuma buat nenangin.</p>
+<h2>04 — PECAHIN GELEMBUNG NYA 🫧</h2>
+<p>Kalau kepala kamu lagi penuh dan susah berhenti mikir, coba main ini sebentar. Gak ada skor. Gak ada kalah. Cuma pencet gelembung yang naik, terus baca kata yang muncul. Pelan-pelan aja.</p>
 <button class="bigBtn" onclick="mulaiGelembung()">Mulai Main Gelembung</button>
 <div class="bubbleArea" id="bubbleArea"><p style="text-align:center;padding-top:70px;color:#777;font-size:13px;">Pencet tombol di atas dulu</p></div>
 <p id="bubblePesan" style="text-align:center;color:#f5c86e;font-size:14px;margin-top:10px;"></p>
 </div>
 
 <div class="card">
-<h2>05 — NAPAS BARENG FIA 🫁</h2>
-<p>Kalau kepala Fia lagi penuh banget, ikutin ini. Gak usah mikir apa-apa dulu. Cuma napas.</p>
+<h2>05 — NAPAS BARENG 🫁</h2>
+<p>Kalau napas kamu lagi pendek-pendek karena kebanyakan mikir, ikutin lingkaran ini. Tarik, tahan, buang. Gak usah mikir yang lain dulu selama satu menit. Cuma napas.</p>
 <div class="breathCircle" id="breathCircle">Pencet Mulai</div>
 <p id="breathText" style="text-align:center;color:#f5c86e;">Tarik napas 4 detik, tahan, buang pelan-pelan</p>
 <button class="bigBtn" onclick="mulaiNapas()">Mulai Napas Bareng</button>
 </div>
 
 <div class="card">
-<h2>06 — FIA BINGUNG MAU MAKAN APA? 🎲</h2>
-<p>Fia lagi laper tapi bingung mau makan apa? Yaudah, serahin ke dadu aja. Pencet dadu nya!</p>
+<h2>06 — BINGUNG MAU MAKAN APA? 🎲</h2>
+<p>Kadang bingung mau makan apa itu bukan karena gak laper, tapi karena udah terlalu cape buat mikir. Yaudah, serahin aja ke dadu. Apa pun hasilnya, makan yang bener ya malam ini. Jangan di-skip.</p>
 <div class="daduBox" id="daduEmoji">🎲</div>
 <button class="bigBtn" onclick="kocokDadu()">Kocok Dadu Makanan!</button>
 <div class="makananHasil" id="makananHasil">
 <h3 id="makananNama">Seblak!</h3>
-<p id="makananDesc">Pedes, gurih, anget. Pas buat Fia yang lagi cape.</p>
+<p id="makananDesc">Pedes, gurih, anget.</p>
 <p id="makananAlasan" style="color:#f5c86e;font-style:italic;margin-top:8px;"></p>
 </div>
-<p style="font-size:12px;color:#888;text-align:center;margin-top:10px;">Udah dikocok <span id="kocokCount">0</span> kali hari ini. Kalau masih gak sreg, kocok lagi aja, Fia!</p>
+<p style="font-size:12px;color:#888;text-align:center;margin-top:10px;">Udah dikocok <span id="kocokCount">0</span> kali hari ini. Kalau masih gak sreg, kocok lagi aja.</p>
 </div>
 
 <div class="card">
-<h2>07 — BUAT FIA, SEBELUM TIDUR</h2>
-<p>Fia, hari ini udah selesai. Apa yang belum selesai, besok masih bisa dilanjutin.</p>
-<p><b>Fia udah ngelakuin yang terbaik yang Fia bisa hari ini.</b> Dan itu cukup. Serius.</p>
-<p>Besok pagi, Fia gak harus langsung semangat. Cukup bangun, minum air, dan jalanin satu hal kecil dulu.</p>
+<h2>07 — PULANG KERJA</h2>
+<p>Hari ini kamu udah ngelakuin banyak hal yang mungkin gak ada yang sadar. Bangun pagi, berangkat, ketemu banyak orang, ngerjain banyak hal, kena macet, terus pulang dengan badan yang udah gak sekuat tadi pagi. Dan kamu jalanin itu semua tanpa banyak ngeluh.</p>
+<p>Kalau hari ini kamu ngerasa gak produktif, coba inget lagi. Kamu tetap bangun. Tetap berangkat. Tetap nyelesaiin apa yang bisa kamu selesaikan. Di hari yang berat, bisa sampai pulang dengan selamat aja itu udah cukup. Gak semua hari harus jadi hari yang besar.</p>
+<p><b>Kamu gak ketinggalan apa-apa kok kalau kamu istirahat.</b> Dunia gak akan runtuh cuma karena kamu tidur lebih awal malam ini. Kerjaan bisa dilanjut besok. Tapi badan kamu, kalau dipaksa terus, yang capek kamu juga.</p>
+</div>
+
+<div class="card">
+<h2>08 — KALAU LAGI CAPE BANGET</h2>
+<p>Cape itu bukan tanda kamu lemah. Cape itu tanda kamu beneran pake tenaga kamu hari ini. Badan kamu lagi ngasih tau kalau dia butuh istirahat, bukan butuh dimarahin. Dengerin aja sebentar.</p>
+<p>Kamu gak harus selalu bisa ngatasin semuanya sendirian. Ada hari-hari di mana yang paling bisa kamu lakuin cuma bertahan. Dan bertahan itu juga termasuk usaha. Jangan ngeremehin itu.</p>
+<p><b>Malam ini, kamu boleh berhenti dulu.</b> Gak harus langsung mikirin besok. Gak harus langsung jadi lebih baik. Cukup mandi, makan, tidur. Tiga itu aja. Sisanya besok lagi, pelan-pelan.</p>
+</div>
+
+<div class="card">
+<h2>09 — SEBELUM TIDUR</h2>
+<p>Hari ini udah selesai. Apa yang udah lewat, biarin lewat. Apa yang belum selesai, besok masih bisa dilanjutin. Kamu gak harus beresin semuanya malam ini juga.</p>
+<p>Kamu udah ngelakuin yang terbaik yang kamu bisa hari ini, dengan tenaga dan keadaan yang kamu punya hari ini. Dan itu cukup. Serius, itu cukup.</p>
+<p>Besok pagi gak harus langsung semangat. Cukup bangun, minum air, jalanin satu hal kecil dulu. Pelan-pelan aja. Kamu gak lagi lomba sama siapa-siapa.</p>
+<p>Terima kasih ya udah bertahan sampai hari ini. Mungkin gak ada yang bilang ini ke kamu hari ini, jadi biar web ini yang bilang. <b>Kamu udah berusaha keras. Istirahat yang enak ya.</b></p>
 </div>
 
 <div class="overlay" id="capeOverlay">
 <div class="popup">
-<h2 style="color:#ff8a8a;">Okay, Fia. Tarik napas dulu.<br>Kita pelan-pelan aja malam ini.</h2>
-<p>Fia, kalau kamu klik ini, berarti hari ini bener-bener berat ya. Itu wajar. Kamu bukan manja. Kamu cuma udah kepake banyak hari ini.</p>
-<p><b>Malam ini, Fia boleh berhenti dulu.</b> Cukup mandi, makan, tidur. Tiga itu aja.</p>
-<p><b>Fia udah pulang. Hari ini udah selesai. Besok kita jalan lagi, pelan-pelan.</b></p>
-<button class="closeBtn" onclick="closeCape()">Okay, Fia Lebih Tenang Sekarang</button>
+<h2 style="color:#ff8a8a;">Okay. Tarik napas dulu.<br>Kita pelan-pelan aja malam ini.</h2>
+<p>Kalau kamu klik ini, berarti hari ini bener-bener berat ya. Bukan cape biasa. Tapi cape yang bikin pengen diem aja dan gak pengen ngomong sama siapa-siapa. Aku ngerti.</p>
+<p>Itu wajar. Kamu bukan manja. Kamu bukan drama. Kamu cuma udah kepake banyak hari ini. Tenaga, pikiran, perasaan, semuanya kepake. Jadi wajar kalau sekarang rasanya habis.</p>
+<p><b>Malam ini, kamu boleh berhenti dulu.</b> Gak harus langsung mikirin besok. Gak harus langsung nyari solusi. Cukup mandi air hangat, makan yang bener, terus tidur. Tiga itu aja. Gak perlu yang lain.</p>
+<p><b>Kamu udah sampai sejauh ini. Kamu udah pulang. Hari ini udah selesai.</b> Besok kita jalan lagi. Pelan-pelan aja. Gak usah buru-buru.</p>
+<button class="closeBtn" onclick="closeCape()">Okay, Aku Lebih Tenang Sekarang</button>
 </div>
 </div>
 
-<div class="footer">Dibuat khusus buat Fia.<br>Dibaca berulang-ulang kalau hari nya berat.<br><br>— Dari Pangeran 👑<br><span style="font-size:11px;color:#999;">yang selalu doain Fia baik-baik aja.</span></div>
+<div class="footer">Dibuat khusus buat Sayang.<br>Dibaca berulang-ulang kalau hari nya berat.<br><br>— Dari Pangeran 👑<br><span style="font-size:11px;color:#999;">yang selalu doain Sayang baik-baik aja.</span></div>
 
 <script>
 function openCape(){document.getElementById("capeOverlay").style.display="block";window.scrollTo(0,0);}
@@ -137,24 +171,24 @@ function setMood(btn,mood){
   document.querySelectorAll(".moodBtn").forEach(b=>b.classList.remove("active"));
   btn.classList.add("active");
   let box=document.getElementById("moodHasil"); box.style.display="block";
-  if(mood=="cape") box.innerHTML="<b>Okay, cape banget ya hari ini, Fia.</b><br>Gak apa-apa. Fia gak perlu pura-pura kuat. Malam ini tugas Fia cuma istirahat.";
-  else if(mood=="lumayan") box.innerHTML="<b>Lumayan itu juga udah bagus, Fia.</b><br>Gak harus selalu seneng kok. Hari yang biasa aja itu juga termasuk hari yang berhasil Fia lewatin.";
-  else if(mood=="baik") box.innerHTML="<b>Syukur deh kalau hari ini baik, Fia.</b><br>Nikmatin ya. Istirahat juga tetep perlu, biar besok tetep baik lagi.";
-  else box.innerHTML="<b>Eh, Fia lagi seneng ya? Seneng dengernya.</b><br>Nikmatin momennya. Simpen rasa senengnya buat besok.";
+  if(mood=="cape") box.innerHTML="<b>Okay, cape banget ya hari ini.</b><br>Gak apa-apa. Kamu gak perlu pura-pura kuat. Malam ini tugas kamu cuma istirahat. Mandi air hangat, makan yang bener, terus tidur. Besok kita pikirin lagi pelan-pelan. Hari ini udah cukup, kamu udah cukup.";
+  else if(mood=="lumayan") box.innerHTML="<b>Lumayan itu juga udah bagus.</b><br>Gak harus selalu seneng kok. Hari yang biasa aja itu juga termasuk hari yang berhasil kamu lewatin. Gak semua hari harus istimewa. Yang penting kamu tetap jalanin, dan kamu udah jalanin hari ini.";
+  else if(mood=="baik") box.innerHTML="<b>Syukur deh kalau hari ini baik.</b><br>Nikmatin ya. Gak semua hari kaya gini. Istirahat juga tetap perlu, biar besok tetap baik lagi. Jangan dipaksa sampai habis tenaga kamu.";
+  else box.innerHTML="<b>Eh, lagi seneng ya? Seneng dengernya.</b><br>Nikmatin momennya. Gak usah mikirin yang berat dulu malam ini. Simpen rasa senengnya. Kalau besok berat lagi, kamu inget kalau hari baik itu beneran ada.";
 }
 let suratList=[
-"Hai, Fia. Hari ini kamu udah usaha keras, meskipun gak ada yang liat. Aku liat kok. Istirahat ya.",
-"Fia, jangan bandingin diri kamu sama orang lain hari ini. Perjalanan kamu beda. Dan kamu gak tertinggal.",
-"Fia, cape itu bukan tanda gagal. Cape itu tanda kamu beneran jalanin hari kamu.",
-"Fia, kamu gak harus menyelesaikan semuanya malam ini. Yang belum selesai, besok masih ada.",
-"Fia, hari ini mungkin berat, tapi kamu tetep pulang dengan selamat. Itu aja udah sesuatu.",
-"Fia, pelan-pelan aja. Gak usah buru-buru jadi versi terbaik.",
-"Fia, kalau kamu lagi ngerasa sendirian, inget: ada yang diam-diam doain kamu baik-baik aja.",
-"Fia, besok pagi gak harus langsung semangat. Cukup bangun, minum air, jalanin satu hal kecil dulu.",
-"Fia, kamu boleh ngeluh. Boleh kesel. Boleh cape. Semua itu manusiawi.",
-"Terima kasih ya, Fia, udah bertahan sampai hari ini. Serius. Itu bukan hal gampang.",
-"Fia, mungkin hari ini gak sempurna. Tapi kamu tetep berusaha.",
-"Fia, tidur lebih awal malam ini gak bikin kamu ketinggalan apa-apa."
+"Hai, Sayang. Hari ini kamu udah usaha keras, meskipun gak ada yang liat. Aku liat kok. Mungkin kamu ngerasa hari ini biasa aja, tapi buat orang yang tau kamu secape apa, bisa sampai pulang dengan selamat aja itu udah sesuatu. Istirahat ya.",
+"Sayang, jangan bandingin diri kamu sama orang lain hari ini. Perjalanan kamu beda. Kecepatan kamu beda. Dan kamu gak tertinggal. Kamu cuma lagi jalan di jalan kamu sendiri, dengan cara kamu sendiri. Itu gak apa-apa.",
+"Sayang, cape itu bukan tanda gagal. Cape itu tanda kamu beneran jalanin hari kamu. Kalau kamu gak ngapa-ngapain, kamu gak akan cape. Kamu cape karena kamu berusaha. Inget itu.",
+"Sayang, kamu gak harus menyelesaikan semuanya malam ini. Yang belum selesai, besok masih ada. Yang belum beres, bukan berarti kamu gagal. Berarti kamu manusia, dan hari ini tenaga kamu ada batasnya.",
+"Sayang, hari ini mungkin berat, tapi kamu tetap pulang dengan selamat. Itu aja udah sesuatu yang patut disyukuri. Banyak hal yang bisa berantakan, tapi kamu tetap sampai di rumah. Pelan-pelan, tarik napas.",
+"Sayang, pelan-pelan aja. Gak usah buru-buru jadi versi terbaik. Jadi versi yang lebih tenang hari ini aja udah cukup. Gak ada yang ngejar kamu. Kamu boleh jalan pelan, asal tetap jalan.",
+"Sayang, kalau kamu lagi ngerasa sendirian, inget: ada yang diam-diam doain kamu baik-baik aja. Gak selalu keliatan, gak selalu ngomong, tapi doanya ada. Termasuk yang bikin web ini.",
+"Sayang, besok pagi gak harus langsung semangat. Cukup bangun, minum air, jalanin satu hal kecil dulu. Satu hal aja. Gak usah langsung mikirin semuanya. Satu-satu, pelan-pelan.",
+"Sayang, kamu boleh ngeluh. Boleh kesel. Boleh cape. Semua itu manusiawi. Gak usah merasa bersalah cuma karena kamu ngerasa cape. Kamu bukan robot. Kamu boleh ngerasa.",
+"Terima kasih ya, Sayang, udah bertahan sampai hari ini. Serius. Itu bukan hal gampang. Mungkin gak ada yang bilang ini ke kamu hari ini, jadi biar aku yang bilang. Kamu udah hebat, dengan cara kamu yang tenang itu.",
+"Sayang, mungkin hari ini gak sempurna. Ada yang gak sesuai rencana. Ada yang bikin kesel. Tapi kamu tetap berusaha. Dan itu yang paling penting. Sempurna itu gak harus jadi target setiap hari.",
+"Sayang, tidur lebih awal malam ini gak bikin kamu ketinggalan apa-apa. Dunia gak akan runtuh kok. HP bisa di-silent. Chat bisa dibales besok. Malam ini, yang paling penting itu kamu tidur yang enak."
 ];
 let suratSudah=[];
 function bukaSurat(){
@@ -163,27 +197,51 @@ function bukaSurat(){
   suratSudah.push(idx);
   document.getElementById("suratBox").style.display="block";
   document.getElementById("suratText").innerText="“"+suratList[idx]+"”";
-  document.getElementById("suratKe").innerText="Surat buat Fia ke-"+suratSudah.length;
+  document.getElementById("suratKe").innerText="Surat buat Sayang ke-"+suratSudah.length;
+}
+let perintahBalasan={
+"/peluk":"Sini, peluk dulu. Gak usah ngomong apa-apa. Diem aja sebentar. Cape nya taruh di sini dulu. Aku di sini. Pelan-pelan aja, napasnya diatur lagi. Kamu gak sendirian.",
+"/cape":"Iya, kedengeran cape banget ya hari ini. Wajar kok. Badan kamu udah kerja keras dari pagi. Malam ini gak usah maksa apa-apa lagi. Mandi, makan, tidur. Itu aja udah cukup. Besok kita pikirin lagi.",
+"/kangen":"Kangen ya. Itu tandanya ada orang yang penting buat kamu. Kalau bisa, kabarin dia. Kalau belum bisa, doain aja dulu malam ini. Kadang kangen itu gak harus langsung ketemu. Cukup tau kalau dia baik-baik aja, itu udah nenangin.",
+"/sedih":"Sedih itu boleh kok. Gak usah ditahan-tahan. Kalau pengen nangis, nangis aja sebentar. Gak ada yang ngatain kamu lemah. Abis itu tarik napas pelan-pelan. Kamu gak sendirian, aku dengerin.",
+"/seneng":"Eh, lagi seneng ya? Seneng dengernya. Nikmatin ya. Gak usah mikirin yang berat dulu malam ini. Simpen rasa senengnya, biar besok kalau berat, kamu inget kalau hari baik itu beneran ada.",
+"/kesel":"Kesel ya? Wajar. Pasti ada yang bikin kesel hari ini. Gak usah langsung dibales sekarang. Diam dulu, tarik napas. Kalau udah tenang, baru dipikirin lagi. Jangan ngambil keputusan pas lagi kesel.",
+"/surat":"Oke, aku bukain surat buat kamu. Scroll ke atas ke bagian Surat, terus pencet tombolnya. Ada 12 surat, tiap pencet beda-beda. Yang mana yang keluar, itu yang paling kamu butuhin malam ini.",
+"/makan":"Kamu udah makan belum? Jangan di-skip ya. Scroll ke bawah ke Dadu Makanan, terus kocok. Apa pun yang keluar, makan yang bener malam ini. Badan kamu butuh tenaga, gak bisa cuma diisi kopi.",
+"/napas":"Oke, kita napas bareng. Scroll ke bagian Napas Bareng, pencet Mulai. Tarik 4 detik, tahan 4 detik, buang 4 detik. Ikutin lingkaran nya. Gak usah mikir apa-apa dulu selama satu menit.",
+"/tidur":"Udah jam segini, tidur ya. HP nya di-silent. Chat bisa dibales besok. Kerjaan bisa dilanjut besok. Malam ini tugas kamu cuma satu: tidur yang enak. Selimutnya dipakai, lampunya dimatiin. Selamat tidur, Sayang."
+};
+function jalankanPerintah(cmd){
+  document.getElementById("curhatInput").value=cmd;
+  kirimCurhat();
+  if(cmd=="/napas"){ document.getElementById("breathCircle").scrollIntoView({behavior:"smooth"}); }
+  if(cmd=="/makan"){ document.getElementById("daduEmoji").scrollIntoView({behavior:"smooth"}); }
+  if(cmd=="/surat"){ bukaSurat(); document.getElementById("suratBox").scrollIntoView({behavior:"smooth"}); }
 }
 function kirimCurhat(){
-  let teks=document.getElementById("curhatInput").value.toLowerCase();
+  let input=document.getElementById("curhatInput");
+  let teks=input.value.toLowerCase();
   let box=document.getElementById("chatBalas");
-  if(!teks.trim()){ box.style.display="block"; box.innerHTML="<b>Web:</b> Tulis dulu ya, Fia, apa aja yang Fia rasain."; return; }
+  if(!teks.trim()){ box.style.display="block"; box.innerHTML="<b>Web:</b> Tulis dulu ya, apa aja yang kamu rasain. Gak usah rapi-rapi. Bebas."; return; }
   box.style.display="block";
-  let balas="Makasih ya, Fia, udah cerita. Aku dengerin kok. Hari ini Fia udah ngelakuin yang terbaik yang Fia bisa. Malam ini istirahat ya.";
-  if(teks.includes("cape")||teks.includes("lelah")) balas="Iya, kedengeran cape banget ya hari ini, Fia. Wajar kok. Malam ini gak usah maksa apa-apa lagi. Mandi, makan, tidur. Itu aja udah cukup.";
-  else if(teks.includes("sedih")||teks.includes("galau")) balas="Sedih itu boleh kok, Fia. Gak usah ditahan-tahan. Kalau pengen nangis, nangis aja sebentar. Abis itu tarik napas pelan-pelan.";
-  else if(teks.includes("seneng")||teks.includes("senang")||teks.includes("bahagia")) balas="Eh, Fia lagi seneng ya? Seneng dengernya! Nikmatin ya, Fia. Simpen rasa senengnya buat besok.";
-  else if(teks.includes("kesel")||teks.includes("marah")) balas="Kesel ya, Fia? Wajar. Pasti ada yang bikin kesel hari ini. Diam dulu, tarik napas. Besok kalau udah tenang, baru dipikirin lagi.";
-  else if(teks.includes("kangen")||teks.includes("rindu")) balas="Kangen ya, Fia. Itu tandanya ada orang yang penting buat Fia. Doain aja dulu malam ini.";
-  else if(teks.includes("kerja")||teks.includes("kantor")||teks.includes("bos")) balas="Kerjaan hari ini berat ya, Fia. Aku ngerti. Tapi Fia udah nyelesaiin sebisa Fia hari ini. Pulang itu juga bagian dari kerja.";
-  box.innerHTML="<b>Fia:</b> "+document.getElementById("curhatInput").value+"<br><br><b>Web:</b> "+balas;
-  document.getElementById("curhatInput").value="";
+  let balas="Makasih ya udah cerita. Aku dengerin kok. Hari ini kamu udah ngelakuin yang terbaik yang kamu bisa, dengan tenaga yang kamu punya hari ini. Malam ini istirahat ya, jangan dipikirin terus. Kamu udah cukup.";
+  let kunci=Object.keys(perintahBalasan).find(k=>teks.includes(k));
+  if(kunci) balas=perintahBalasan[kunci];
+  else if(teks.includes("cape")||teks.includes("lelah")) balas=perintahBalasan["/cape"];
+  else if(teks.includes("sedih")||teks.includes("galau")||teks.includes("nangis")) balas=perintahBalasan["/sedih"];
+  else if(teks.includes("seneng")||teks.includes("senang")||teks.includes("bahagia")) balas=perintahBalasan["/seneng"];
+  else if(teks.includes("kesel")||teks.includes("marah")||teks.includes("sebel")) balas=perintahBalasan["/kesel"];
+  else if(teks.includes("kangen")||teks.includes("rindu")) balas=perintahBalasan["/kangen"];
+  else if(teks.includes("kerja")||teks.includes("kantor")||teks.includes("bos")) balas="Kerjaan hari ini berat ya. Aku ngerti. Kadang kerjaan itu gak ada habisnya, dan rasanya kayak gak pernah cukup. Tapi kamu udah nyelesaiin sebisa kamu hari ini. Pulang itu juga bagian dari kerja. Istirahat itu bukan males. Istirahat itu biar besok kamu bisa jalan lagi.";
+  else if(teks.includes("peluk")) balas=perintahBalasan["/peluk"];
+  else if(teks.includes("tidur")||teks.includes("ngantuk")) balas=perintahBalasan["/tidur"];
+  box.innerHTML="<b>Sayang:</b> "+input.value+"<br><br><b>Web:</b> "+balas;
+  input.value="";
 }
-let kataTenang=["tarik napas, Fia","pelan-pelan, Fia","istirahat ya, Fia","Fia kuat","udah cukup, Fia","tenang ya, Fia","besok lagi, Fia","gak apa-apa, Fia"];
+let kataTenang=["tarik napas","pelan-pelan aja","istirahat ya","kamu kuat","udah cukup","tenang ya","besok lagi","gak apa-apa","aku di sini"];
 function mulaiGelembung(){
   let area=document.getElementById("bubbleArea"); area.innerHTML="";
-  document.getElementById("bubblePesan").innerText="Pencet gelembungnya, Fia!";
+  document.getElementById("bubblePesan").innerText="Pencet gelembungnya!";
   for(let i=0;i<8;i++){
     setTimeout(()=>{
       let b=document.createElement("div");
@@ -216,27 +274,27 @@ function mulaiNapas(){
     } else {
       circle.className="breathCircle kempis";
       circle.innerText="Buang...";
-      teks.innerText="Buang pelan-pelan... 4 detik. Bagus, Fia.";
+      teks.innerText="Buang pelan-pelan... 4 detik. Bagus.";
       setTimeout(()=>{langkah++; satuSiklus();},4000);
     }
   }
   satuSiklus();
 }
 let daftarMakanan=[
-{nama:"Seblak! 🍲", desc:"Pedes, gurih, anget. Pas banget buat Fia yang lagi cape dan butuh yang anget-anget.", alasan:"Pangeran tau Fia suka seblak!"},
-{nama:"Nasi Goreng! 🍳", desc:"Classic. Gak pernah gagal. Pedes dikit, pake telor, pake kerupuk.", alasan:"Simple tapi ngenyangin. Kaya Fia, simple tapi bikin nyaman."},
-{nama:"Bakso! 🍜", desc:"Kuah anget, bakso kenyal, sambel dikit. Ujan-ujan enak banget.", alasan:"Biar Fia anget lagi abis pulang kerja."},
-{nama:"Mie Ayam! 🍜", desc:"Mie nya lembut, ayam nya manis gurih. Tambah pangsit biar mantap.", alasan:"Mie ayam tuh comfort food nya Fia banget!"},
-{nama:"Nasi Padang! 🍛", desc:"Rendang, ayam pop, sayur nangka. Sekali makan langsung kenyang bahagia.", alasan:"Fia butuh yang berat hari ini, biar tenaga balik lagi."},
-{nama:"Ayam Geprek! 🍗", desc:"Ayam krispi digeprek, sambel bawang pedes. Nasi anget.", alasan:"Buat Fia yang lagi kesel, pedesnya bisa jadi pelampiasan."},
-{nama:"Soto Ayam! 🍲", desc:"Kuah kuning anget, ayam suwir, soun. Bikin badan enteng.", alasan:"Kalau Fia lagi gak enak badan, soto solusinya."},
-{nama:"Dimsum! 🥟", desc:"Kecil-kecil tapi nagih. Mentai, siomay, hakau. Cocok buat ngemil cantik.", alasan:"Biar Fia ngemil sambil rebahan."},
+{nama:"Seblak! 🍲", desc:"Pedes, gurih, anget. Pas banget buat yang lagi cape dan butuh yang anget-anget.", alasan:"Pedesnya bisa jadi pelampiasan cape hari ini."},
+{nama:"Nasi Goreng! 🍳", desc:"Classic. Gak pernah gagal. Pedes dikit, pake telor, pake kerupuk.", alasan:"Simple tapi ngenyangin. Gak usah mikir ribet."},
+{nama:"Bakso! 🍜", desc:"Kuah anget, bakso kenyal, sambel dikit. Ujan-ujan enak banget.", alasan:"Biar anget lagi abis pulang kerja."},
+{nama:"Mie Ayam! 🍜", desc:"Mie nya lembut, ayam nya manis gurih. Tambah pangsit biar mantap.", alasan:"Comfort food yang selalu berhasil nenangin."},
+{nama:"Nasi Padang! 🍛", desc:"Rendang, ayam pop, sayur nangka. Sekali makan langsung kenyang bahagia.", alasan:"Butuh yang berat hari ini, biar tenaga balik lagi."},
+{nama:"Ayam Geprek! 🍗", desc:"Ayam krispi digeprek, sambel bawang pedes. Nasi anget.", alasan:"Buat yang lagi kesel, pedesnya bisa jadi pelampiasan."},
+{nama:"Soto Ayam! 🍲", desc:"Kuah kuning anget, ayam suwir, soun. Bikin badan enteng.", alasan:"Kalau lagi gak enak badan, soto solusinya."},
+{nama:"Dimsum! 🥟", desc:"Kecil-kecil tapi nagih. Mentai, siomay, hakau. Cocok buat ngemil cantik.", alasan:"Biar ngemil sambil rebahan."},
 {nama:"Martabak Manis! 🥞", desc:"Coklat, keju, kacang. Manis-manis buat nutup hari yang pahit.", alasan:"Hari ini udah pahit, penutupnya harus manis."},
-{nama:"Roti Bakar! 🍞", desc:"Roti bakar coklat keju, plus teh anget. Simple tapi bikin tenang.", alasan:"Malam ini Fia gak usah yang berat-berat."},
-{nama:"Sate Ayam! 🍢", desc:"Sate ayam bumbu kacang, lontong, bawang goreng. Mantap!", alasan:"Fia udah kerja keras, boleh makan enak malam ini."},
-{nama:"Cilok / Cireng! 🍡", desc:"Jajanan sore yang gak pernah salah. Pedes manis gurih.", alasan:"Buat Fia yang pengen ngemil doang, gak mau makan berat."},
+{nama:"Roti Bakar! 🍞", desc:"Roti bakar coklat keju, plus teh anget. Simple tapi bikin tenang.", alasan:"Malam ini gak usah yang berat-berat."},
+{nama:"Sate Ayam! 🍢", desc:"Sate ayam bumbu kacang, lontong, bawang goreng. Mantap!", alasan:"Udah kerja keras, boleh makan enak malam ini."},
+{nama:"Cilok / Cireng! 🍡", desc:"Jajanan sore yang gak pernah salah. Pedes manis gurih.", alasan:"Buat yang pengen ngemil doang, gak mau makan berat."},
 {nama:"Nasi Uduk! 🍚", desc:"Nasi gurih, ayam goreng, tempe, sambel. Sarapan sampe makan malem oke.", alasan:"Nasi uduk tuh kaya pelukan. Hangat."},
-{nama:"Kopi + Snack! ☕", desc:"Kadang Fia gak laper, cuma butuh kopi sama temen ngobrol.", alasan:"Kalau gak laper, ngopi aja. Pelan-pelan."}
+{nama:"Kopi + Snack! ☕", desc:"Kadang gak laper, cuma butuh kopi sama temen ngobrol.", alasan:"Kalau gak laper, ngopi aja. Pelan-pelan."}
 ];
 let kocokCount=0;
 function kocokDadu(){
@@ -260,8 +318,8 @@ function kocokDadu(){
     }
   },120);
 }
-let lastVisit=localStorage.getItem("fia_last");
-let streak=parseInt(localStorage.getItem("fia_streak")||"0");
+let lastVisit=localStorage.getItem("sayang_last");
+let streak=parseInt(localStorage.getItem("sayang_streak")||"0");
 let today=new Date().toDateString();
 if(lastVisit!==today){
   if(lastVisit){
@@ -269,10 +327,10 @@ if(lastVisit!==today){
     let diff=(d2-d1)/(1000*60*60*24);
     streak = diff===1 ? streak+1 : 1;
   } else streak=1;
-  localStorage.setItem("fia_last",today);
-  localStorage.setItem("fia_streak",streak);
+  localStorage.setItem("sayang_last",today);
+  localStorage.setItem("sayang_streak",streak);
 }
-document.getElementById("streakText").innerText="🔥 Fia udah mampir "+streak+" hari! Besok mampir lagi ya.";
+document.getElementById("streakText").innerText="🔥 Sayang udah mampir "+streak+" hari! Besok mampir lagi ya.";
 </script>
 </body>
-</html>
+  </html>
