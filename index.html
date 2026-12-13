@@ -1,273 +1,278 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Untuk Fia ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buat Fia 💛</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
-body{background:#fdf2f4;color:#333;min-height:100vh;padding:16px;display:flex;justify-content:center;transition:.3s}
-body.malam{background:#1a1a2e;color:#eee}
-body.malam .card{background:#22223a;border-color:#333;color:#eee}
-body.malam .card p{color:#bbb}
-body.tenang{background:#0f172a;color:#e2e8f0}
-body.tenang .card{background:#1e293b;border-color:#334155;color:#e2e8f0}
-body.tenang .card p{color:#cbd5e1}
-.wrap{width:100%;max-width:480px}
-.top{text-align:center;padding:20px 0 10px}
-.top h1{font-size:28px;color:#5b2a35}
-body.malam .top h1,body.tenang .top h1{color:#ff9eb5}
-.top p{color:#777;font-size:14px;line-height:1.6}
-.card{background:#fff;border:1px solid #f3d9de;border-radius:20px;padding:18px;margin-top:14px}
-.card h2{font-size:16px;margin-bottom:6px}
-.card p{font-size:14px;line-height:1.7;color:#666}
-.card p.surat{color:#444;line-height:1.9;font-size:14.5px}
-body.malam .card p.surat,body.tenang .card p.surat{color:#ddd}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-button{border:0;cursor:pointer;border-radius:14px;padding:13px;font-size:14px;font-weight:600}
-.btn-main{background:#5b2a35;color:#fff;width:100%;margin-top:10px}
-.btn-wa{background:#25D366;color:#fff;width:100%;margin-top:10px}
-.btn-soft{background:#f7e9ec;color:#5b2a35;width:100%;margin-top:8px}
-.mood{background:#fff;border:1px solid #eee;padding:14px;text-align:left}
-.mood.active{background:#5b2a35;color:#fff}
-.mood.active b,.mood.active i{color:#fff}
-.mood b{display:block;color:#444}
-.mood i{font-style:normal;color:#999;font-size:12px}
-.mood span{font-size:22px}
-textarea,input{width:100%;border:1px solid #e8d5d9;border-radius:12px;padding:12px;font-size:14px;outline:none;margin-top:10px}
-textarea{height:80px;resize:none}
-.small{font-size:12px;color:#999;line-height:1.6;margin-top:10px;text-align:center}
-.chip{display:inline-block;background:#f7e9ec;color:#5b2a35;padding:6px 10px;border-radius:99px;font-size:12px;margin:4px 4px 0 0}
-#hasil,#surat,#kotakRahasia,#modeDiamBox,#suratPanjang,#kadoMisteriIsi,#kotakMaafIsi{display:none}
-.tema{display:flex;gap:8px;margin-top:10px}
-.tema button{flex:1;padding:10px}
-.bintang{font-size:24px;animation:naik 2s forwards}
-@keyframes naik{to{transform:translateY(-80px);opacity:0}}
-#musikBox{position:fixed;bottom:12px;right:12px;z-index:99}
-#btnMusik{width:auto;padding:10px 14px;border-radius:99px;background:#5b2a35;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.2);font-size:13px}
-.meter{height:12px;background:#f1e3e6;border-radius:99px;overflow:hidden;margin-top:10px}
-.meter div{height:100%;background:#e11d48;width:50%;transition:.5s}
-.roda{font-size:48px;text-align:center;margin:10px 0;transition:transform 1s}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0f0f12;color:#e8e8e8;font-family:Georgia,serif;line-height:1.9;overflow-x:hidden;}
+.top{padding:35px 25px 15px;text-align:center;background:linear-gradient(180deg,#1a1a22,#0f0f12);}
+.top small{letter-spacing:3px;color:#a0a0a0;font-size:11px;}
+.top h1{font-size:30px;font-weight:normal;margin:10px 0;line-height:1.4;}
+.top h1 span{color:#f5c86e;}
+.scene{height:145px;display:flex;justify-content:center;align-items:center;}
+.moon3d{width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #fff8d6, #f5c86e 55%, #d9a441 100%);box-shadow:0 20px 40px rgba(245,200,110,0.35);position:relative;animation:floatY 5s ease-in-out infinite;}
+.face{position:absolute;top:34px;left:0;right:0;text-align:center;font-size:20px;letter-spacing:4px;}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.card{max-width:650px;margin:20px auto;background:#17171d;border:1px solid #26262e;border-radius:16px;padding:28px;}
+.card h2{font-size:17px;font-weight:normal;color:#f5c86e;margin-bottom:12px;}
+.card p{font-size:15.5px;color:#d8d8d8;margin-bottom:12px;}
+.card p b{color:#fff;}
+.moodBtn{border:1px solid #333;background:#1e1e26;color:#ddd;padding:12px 10px;border-radius:12px;cursor:pointer;font-size:13px;font-family:sans-serif;width:23%;}
+.moodBtn.active{background:#f5c86e;color:#111;}
+.letterBox{background:#1e1e26;border:1px dashed #f5c86e88;border-radius:14px;padding:20px;margin-top:15px;display:none;}
+.bigBtn{background:#f5c86e;color:#111;border:none;padding:14px;width:100%;border-radius:12px;font-weight:bold;cursor:pointer;font-family:sans-serif;margin-top:12px;}
+.capeBtn{background:#ff5a5a;color:white;border:none;padding:16px 22px;border-radius:14px;font-size:15px;font-weight:bold;width:100%;max-width:650px;margin:18px auto 0;display:block;cursor:pointer;font-family:sans-serif;}
+.capeBtn small{display:block;font-weight:normal;font-size:12px;opacity:0.9;margin-top:4px;}
+textarea{width:100%;background:#1e1e26;border:1px solid #333;color:#fff;padding:14px;border-radius:12px;font-family:Georgia,serif;font-size:15px;min-height:90px;outline:none;resize:none;}
+.chatBox{background:#1e1e26;border-radius:12px;padding:16px;margin-top:12px;display:none;}
+.bubbleArea{height:180px;background:#0f0f12;border:1px solid #26262e;border-radius:14px;position:relative;overflow:hidden;margin-top:12px;}
+.bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%, #ffffffaa, #f5c86e55);border:1px solid #ffffff44;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;animation:naik 6s linear forwards;}
+@keyframes naik{from{transform:translateY(180px);}to{transform:translateY(-80px);}}
+.breathCircle{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #fff8d6, #f5c86e 60%, #d9a441 100%);margin:20px auto;display:flex;align-items:center;justify-content:center;color:#111;font-weight:bold;font-family:sans-serif;font-size:14px;transition:transform 4s ease-in-out;box-shadow:0 0 40px rgba(245,200,110,0.4);}
+.breathCircle.kembang{transform:scale(1.4);}
+.breathCircle.kempis{transform:scale(0.85);}
+.daduBox{font-size:80px;text-align:center;margin:15px 0;}
+.daduBox.goyang{animation:goyang 0.5s ease;}
+@keyframes goyang{0%{transform:rotate(0);}25%{transform:rotate(-15deg) scale(1.1);}50%{transform:rotate(15deg) scale(1.1);}75%{transform:rotate(-10deg);}100%{transform:rotate(0);}}
+.makananHasil{background:#1e1e26;border:1px solid #f5c86e88;border-radius:14px;padding:20px;text-align:center;margin-top:12px;display:none;}
+.makananHasil h3{color:#f5c86e;font-size:22px;margin-bottom:5px;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99;overflow-y:auto;padding:20px 15px;}
+.popup{max-width:650px;margin:20px auto;background:#15151a;border:1px solid #ff5a5a55;border-radius:20px;padding:30px 26px;}
+.closeBtn{background:#f5c86e;color:#111;border:none;padding:13px;width:100%;border-radius:10px;font-weight:bold;margin-top:10px;cursor:pointer;font-family:sans-serif;}
+.footer{text-align:center;padding:30px;color:#777;font-size:12px;}
+.streak{font-size:13px;color:#f5c86e;font-family:sans-serif;margin-top:10px;}
 </style>
 </head>
 <body>
-<iframe id="musikFrame" src="https://www.youtube.com/embed/cy2avZxPH1k?autoplay=1&loop=1&playlist=cy2avZxPH1k&controls=0" allow="autoplay" style="width:1px;height:1px;border:0;opacity:0;position:fixed;pointer-events:none"></iframe>
-<div id="musikBox"><button id="btnMusik" onclick="toggleMusik()">🎵 Musik: ON</button></div>
 
-<div class="wrap">
 <div class="top">
-<small>UNTUK FIA</small>
-<h1>Hari ini gimana, Fia?</h1>
-<p id="jamTidur"></p>
-<p>Udah <b id="hitungHari">0</b> hari kenal kamu, Fia.</p>
-<p>Tabungan Rindu buat Fia: <b id="rinduCount">0</b> ❤️ | Meter Sayang: <b id="meterText">87%</b></p>
-<div class="meter"><div id="meterBar"></div></div>
-<p>Jam Rindu: Udah <b id="jamRindu">0 jam 0 menit</b> gak ketemu Fia.</p>
-<p>Ramalan Fia hari ini: <b id="ramalan"></b></p>
+<small>KHUSUS BUAT SATU ORANG</small>
+<div class="scene"><div class="moon3d"><div class="face">- ᴗ -</div></div></div>
+<h1>Hai, <span>Fia</span>.<br>Cape itu wajar.<br>Gak harus selalu kuat.</h1>
+<p>Web ini gue bikin khusus buat kamu, Fia. Bukan buat siapa-siapa. Cuma buat nemenin kamu pulang kerja.</p>
+<p class="streak" id="streakText">🔥 Fia udah mampir hari ini. Besok mampir lagi ya.</p>
+<button class="capeBtn" onclick="openCape()">Fia Cape Banget Hari Ini 😮‍💨<small>Klik ini kalau hari ini bener-bener berat, Fia</small></button>
 </div>
 
-<div class="card"><h2>💌 Surat Harian Buat Fia</h2><p>Surat ini ganti tiap hari, jadi Fia buka tiap hari dapet yang baru.</p><p class="surat" id="suratHarian"></p></div>
-
-<div class="card"><h2>💌 Surat Panjang Buat Sayang</h2>
-<p>Ini agak panjang. Baca pelan-pelan aja.</p>
-<button class="btn-main" onclick="bukaSuratPanjang()">Baca Surat Panjang</button>
-<div id="suratPanjang">
-<p class="surat" style="margin-top:14px">
-Sayang,<br><br>
-Aku nulis ini bukan karena ada momen khusus. Justru karena hari-hari biasa yang bikin aku pengen bilang ini.<br><br>
-Aku tau akhir-akhir ini sayang capek. Bukan cuma capek badan, tapi capek pikiran. Ada banyak hal yang harus dipikirin, banyak hal yang harus diselesaikan, dan kadang rasanya kayak gak ada yang bener-bener ngerti. Aku ngerti perasaan itu.<br><br>
-Yang aku mau sayang tau cuma satu: sayang gak harus jadi sempurna. Gak harus selalu kuat. Kalau hari ini sayang cuma bisa rebahan dan gak ngapa-ngapain, itu bukan gagal. Itu istirahat. Dan istirahat itu perlu.<br><br>
-Aku liat sayang itu orang yang selalu berusaha. Bahkan di saat sayang sendiri lagi gak yakin, sayang tetep jalan. Cara sayang bertahan sampai hari ini aja, itu udah bukti kalau sayang itu kuat.<br><br>
-Aku gak akan janji kalau besok akan langsung lebih mudah. Tapi aku janji: aku di sini. Bukan cuma pas sayang lagi senang, tapi juga pas sayang lagi capek, lagi sedih, lagi kesal, lagi gak mau ngomong sama sekali. Kalau sayang mau cerita, aku dengerin. Kalau sayang gak mau cerita, aku temenin diam.<br><br>
-Sayang, pelan-pelan aja. Gak usah buru-buru jadi versi terbaik sayang dalam satu malam. Hidup bukan lomba.<br><br>
-Sayang, kamu gak sendirian. Dan kamu gak harus ngelewatin semuanya sendirian.<br><br>
-Semangat ya, sayang. Pelan-pelan aja, aku di sini.<br><br>
-— Dari aku
-</p>
-</div></div>
-
-<div class="card"><h2>🤖 Balas Otomatis</h2><p>Fia tulis `aku sedih` / `aku capek` / `aku kangen`, website langsung bales.</p><input id="chatAuto" placeholder="Tulis perasaan Fia..."><button class="btn-main" onclick="balasAuto()">Kirim</button><p id="balasAutoHasil"></p></div>
-
-<div class="card"><h2>🎲 Roda Putar Kencan / Makan</h2><p>Fia bingung mau ngapain? Putar aja!</p><div class="roda" id="rodaEmoji">🎲</div><button class="btn-main" onclick="putarRoda()">Putar Roda!</button><p id="rodaHasil"></p></div>
-
-<div class="card"><h2>🎁 Kado Misteri Buat Fia</h2><p>Klik 10x baru kebuka!</p><button class="btn-soft" onclick="klikKado()">Klik Kado (<span id="kadoCount">0</span>/10)</button><div id="kadoMisteriIsi"><p class="surat" style="margin-top:10px">🎉 KADO KEBUKA! Fia dapet: <b>Voucher Peluk Gratis + Voucher Jalan ke Braga + Voucher Seblak 1x!</b> Tukerin ke aku ya, sayang!</p></div></div>
-
-<div class="card"><h2>🙏 Kotak Maaf</h2><p>Kalo kita lagi berantem, Fia buka ini ya.</p><button class="btn-main" onclick="bukaMaaf()">Buka Kotak Maaf</button><div id="kotakMaafIsi"><p class="surat" style="margin-top:10px">Sayang, maaf ya. Kalau aku ada salah, aku gak bermaksud bikin sayang sedih. Aku cuma mau kita baik-baik aja. Apapun masalahnya, kita obrolin pelan-pelan ya. Aku sayang sama Fia. Jangan lama-lama marah nya ya.</p></div></div>
-
-<div class="card"><h2>🕯️ Mode Tenang / Tidur</h2><p>Fia capek? Pencet ini, website jadi tenang.</p><button class="btn-main" onclick="modeTenang()">Aktifkan Mode Tenang 🌙</button><p id="tenangHasil"></p><button class="btn-soft" onclick="modeTenangOff()">Balik Normal</button></div>
-
-<div class="card"><h2>Tema Buat Fia</h2><p>Fia, pilih warna sesuai mood kamu.</p>
-<div class="tema">
-<button style="background:#fdf2f4" onclick="setTema('#fdf2f4')">Pink</button>
-<button style="background:#eaf2ff" onclick="setTema('#eaf2ff')">Biru</button>
-<button style="background:#f3eaff" onclick="setTema('#f3eaff')">Ungu</button>
-<button style="background:#222;color:#fff" onclick="setTema('#222')">Gelap</button>
+<div class="card">
+<h2>01 — HARI INI FIA GIMANA?</h2>
+<p>Pilih yang paling jujur, Fia. Gak usah yang bagus-bagus.</p>
+<div style="display:flex;justify-content:space-between;gap:6px;">
+<button class="moodBtn" onclick="setMood(this,'cape')">😮‍💨<br>Cape Banget</button>
+<button class="moodBtn" onclick="setMood(this,'lumayan')">😐<br>Lumayan</button>
+<button class="moodBtn" onclick="setMood(this,'baik')">🙂<br>Baik</button>
+<button class="moodBtn" onclick="setMood(this,'seneng')">😊<br>Lagi Seneng</button>
 </div>
-<button class="btn-soft" onclick="toggleMalam()">🌙 Mode Malam / Siang</button>
+<div id="moodHasil" style="margin-top:15px;background:#1e1e26;border-radius:12px;padding:16px;display:none;"></div>
 </div>
 
-<div class="card"><h2>Fia, pilih yang paling terasa hari ini</h2>
-<div class="grid">
-<button class="mood" onclick="pilih('senang',this)"><span>🙂</span><b>Senang</b><i>Lagi baik</i></button>
-<button class="mood" onclick="pilih('capek',this)"><span>😮‍💨</span><b>Capek</b><i>Butuh istirahat</i></button>
-<button class="mood" onclick="pilih('sedih',this)"><span>😔</span><b>Sedih</b><i>Pengen cerita</i></button>
-<button class="mood" onclick="pilih('kesel',this)"><span>😤</span><b>Kesal</b><i>Lagi bete</i></button>
-</div></div>
-
-<div class="card" id="hasil"><h2 id="judul"></h2><p id="teks"></p><div id="extra"></div>
-<textarea id="curhat" placeholder="Fia, tulis di sini kalau mau cerita... Nanti langsung ke kirim ke WA aku."></textarea>
-<button class="btn-wa" onclick="kirimWA()">Kirim Ke WA Aku 💬</button><p class="small" id="notif"></p></div>
-
-<div class="card"><h2>Hari Ini Buat Fia</h2>
-<p><b>Kado buat Fia hari ini:</b> <span id="kadoHari"></span></p>
-<p><b>Misi Fia hari ini:</b> <span id="misiHari"></span></p>
-<button class="btn-soft" onclick="selesaiMisi()">Misi Selesai ✅</button><p id="misiHasil"></p></div>
-
-<div class="card"><h2>Kotak Acak Buat Fia</h2>
-<button class="btn-soft" onclick="acak()">Kalimat Menenangkan Buat Fia</button><p id="kalimat"></p>
-<button class="btn-soft" onclick="dadu()">🎲 Lempar Dadu Nasib Fia</button><p id="daduHasil"></p>
-<button class="btn-soft" onclick="ideKencan()">💡 Ide Kencan Sama Fia</button><p id="ideHasil"></p></div>
-
-<div class="card"><h2>Fia, udah makan?</h2><div class="grid"><button class="btn-soft" onclick="makan('udah')">Udah</button><button class="btn-soft" onclick="makan('belum')">Belum</button></div><p id="makanHasil"></p></div>
-
-<div class="card"><h2>Peluk Jarak Jauh Buat Fia</h2>
-<p>Fia pencet ini, WA aku langsung bunyi, aku tau Fia pengen dipeluk!</p>
-<button class="btn-main" onclick="pelukWA()">🧸 Fia Minta Peluk - Kirim Ke WA Aku</button><p id="pelukHasil"></p>
-<button class="btn-soft" onclick="tambahRindu()">+1 Rindu Buat Fia ❤️</button></div>
-
-<div class="card"><h2>Bintang Harapan Fia</h2><p>Fia, tulis 1 harapan, jadi bintang.</p>
-<input id="harapan" placeholder="Harapan Fia..."><button class="btn-soft" onclick="kirimHarapan()">Terbangkan ⭐</button><div id="bintangBox"></div></div>
-
-<div class="card"><h2>Game: Tebak Tentang Kita</h2><p>Fia, tempat pertama kita ketemu di mana?</p>
-<input id="tebak" placeholder="Jawaban Fia..."><button class="btn-main" onclick="cekTebak()">Jawab</button><p id="tebakHasil"></p></div>
-
-<div class="card"><h2>Kotak Rahasia Fia</h2><p>Fia, klik tombol ini 5x baru kebuka!</p>
-<button class="btn-soft" onclick="klikRahasia()">Klik aku (<span id="klikCount">0</span>/5)</button>
-<div id="kotakRahasia"><p style="margin-top:10px">Fia penasaran banget ya. Ini rahasia aku: Aku selalu senyum tiap liat chat dari Fia.</p></div></div>
-
-<div class="card"><h2>Surat Buat Fia</h2>
-<p><b>Surat Jadwal:</b> Surat ini cuma bisa dibuka jam 12 malam. <button class="btn-soft" onclick="cekSuratJadwal()">Coba Buka Surat Jam 12 Malam</button></p>
-<p style="margin-top:10px"><b>Surat Buat Fia:</b> Tempat pertama kita ketemu di mana?</p>
-<input id="jawaban" placeholder="Jawaban Fia..."><button class="btn-main" onclick="bukaSurat()">Buka Surat</button>
-<div id="surat"><p style="margin-top:10px;line-height:1.8">Fia, terima kasih sudah mau jujur hari ini. Tidak harus selalu kuat. Kalau capek, istirahat. Kalau sedih, cerita. Aku di sini, buat Fia.</p></div></div>
-
-<div class="card"><h2>Jurnal & Mode Diam Fia</h2>
-<textarea id="jurnal" placeholder="Hari ini Fia..."></textarea><button class="btn-wa" onclick="kirimJurnalWA()">Kirim Jurnal Ke WA Aku 💬</button><p id="jurnalHasil"></p>
-<button class="btn-soft" onclick="modeDiam()">🤫 Fia Lagi Gak Mau Ngomong</button>
-<div id="modeDiamBox"><p style="margin-top:10px">Oke Fia. Aku diam dulu. Dengerin lagu aja ya. 🌧️🎵</p></div></div>
-
-<div class="card"><h2>Chat Aku Langsung</h2><p>Fia mau ngomong langsung? Pencet ini, langsung masuk WA aku.</p><button class="btn-wa" onclick="chatLangsung()">Chat Aku Di WA 💬</button></div>
-
-<p class="small">Apapun jawaban Fia hari ini, tetap sama. Besok buka lagi ya, Fia.</p>
+<div class="card">
+<h2>02 — SURAT BUAT FIA ✉️</h2>
+<p>Setiap hari ada surat baru buat Fia. Pencet buat buka surat hari ini.</p>
+<button class="bigBtn" onclick="bukaSurat()">Buka Surat Buat Fia</button>
+<div class="letterBox" id="suratBox"><p id="suratText"></p><small id="suratKe" style="color:#aaa;"></small></div>
 </div>
+
+<div class="card">
+<h2>03 — FIA, CERITA AJA DI SINI 💬</h2>
+<p>Tulis apa yang Fia rasain hari ini. Gak dikirim ke mana-mana. Cuma kesimpen di HP Fia. Aman.</p>
+<textarea id="curhatInput" placeholder="Contoh: Fia hari ini cape banget, kerjaan numpuk..."></textarea>
+<button class="bigBtn" onclick="kirimCurhat()">Kirim Cerita</button>
+<div class="chatBox" id="chatBalas"></div>
+</div>
+
+<div class="card">
+<h2>04 — PECAHIN GELEMBUNG NYA, FIA 🫧</h2>
+<p>Lagi penat? Pencet gelembung yang naik. Gak ada skor, gak ada kalah. Cuma buat nenangin.</p>
+<button class="bigBtn" onclick="mulaiGelembung()">Mulai Main Gelembung</button>
+<div class="bubbleArea" id="bubbleArea"><p style="text-align:center;padding-top:70px;color:#777;font-size:13px;">Pencet tombol di atas dulu</p></div>
+<p id="bubblePesan" style="text-align:center;color:#f5c86e;font-size:14px;margin-top:10px;"></p>
+</div>
+
+<div class="card">
+<h2>05 — NAPAS BARENG FIA 🫁</h2>
+<p>Kalau kepala Fia lagi penuh banget, ikutin ini. Gak usah mikir apa-apa dulu. Cuma napas.</p>
+<div class="breathCircle" id="breathCircle">Pencet Mulai</div>
+<p id="breathText" style="text-align:center;color:#f5c86e;">Tarik napas 4 detik, tahan, buang pelan-pelan</p>
+<button class="bigBtn" onclick="mulaiNapas()">Mulai Napas Bareng</button>
+</div>
+
+<div class="card">
+<h2>06 — FIA BINGUNG MAU MAKAN APA? 🎲</h2>
+<p>Fia lagi laper tapi bingung mau makan apa? Yaudah, serahin ke dadu aja. Pencet dadu nya!</p>
+<div class="daduBox" id="daduEmoji">🎲</div>
+<button class="bigBtn" onclick="kocokDadu()">Kocok Dadu Makanan!</button>
+<div class="makananHasil" id="makananHasil">
+<h3 id="makananNama">Seblak!</h3>
+<p id="makananDesc">Pedes, gurih, anget. Pas buat Fia yang lagi cape.</p>
+<p id="makananAlasan" style="color:#f5c86e;font-style:italic;margin-top:8px;"></p>
+</div>
+<p style="font-size:12px;color:#888;text-align:center;margin-top:10px;">Udah dikocok <span id="kocokCount">0</span> kali hari ini. Kalau masih gak sreg, kocok lagi aja, Fia!</p>
+</div>
+
+<div class="card">
+<h2>07 — BUAT FIA, SEBELUM TIDUR</h2>
+<p>Fia, hari ini udah selesai. Apa yang belum selesai, besok masih bisa dilanjutin.</p>
+<p><b>Fia udah ngelakuin yang terbaik yang Fia bisa hari ini.</b> Dan itu cukup. Serius.</p>
+<p>Besok pagi, Fia gak harus langsung semangat. Cukup bangun, minum air, dan jalanin satu hal kecil dulu.</p>
+</div>
+
+<div class="overlay" id="capeOverlay">
+<div class="popup">
+<h2 style="color:#ff8a8a;">Okay, Fia. Tarik napas dulu.<br>Kita pelan-pelan aja malam ini.</h2>
+<p>Fia, kalau kamu klik ini, berarti hari ini bener-bener berat ya. Itu wajar. Kamu bukan manja. Kamu cuma udah kepake banyak hari ini.</p>
+<p><b>Malam ini, Fia boleh berhenti dulu.</b> Cukup mandi, makan, tidur. Tiga itu aja.</p>
+<p><b>Fia udah pulang. Hari ini udah selesai. Besok kita jalan lagi, pelan-pelan.</b></p>
+<button class="closeBtn" onclick="closeCape()">Okay, Fia Lebih Tenang Sekarang</button>
+</div>
+</div>
+
+<div class="footer">Dibuat khusus buat Fia.<br>Dibaca berulang-ulang kalau hari nya berat.<br><br>— Dari Pangeran 👑<br><span style="font-size:11px;color:#999;">yang selalu doain Fia baik-baik aja.</span></div>
 
 <script>
-const nomorWA = '6289681720573';
-// FITUR BARU
-const suratHarianList=[
-"Fia, hari ini pelan-pelan aja ya. Gak semua harus selesai hari ini.",
-"Fia, aku bangga sama kamu. Kamu udah bertahan sejauh ini, itu bukan hal kecil.",
-"Fia, jangan lupa senyum hari ini. Senyum Fia itu yang bikin hari aku lebih baik.",
-"Fia, kalau capek, istirahat. Jangan maksa diri sendiri terus ya, sayang.",
-"Fia, hari ini semoga ada 1 hal kecil yang bikin Fia senyum.",
-"Fia, kamu gak sendirian. Aku di sini, selalu.",
-"Fia, semangat ya. Aku percaya Fia bisa lewatin hari ini."
+function openCape(){document.getElementById("capeOverlay").style.display="block";window.scrollTo(0,0);}
+function closeCape(){document.getElementById("capeOverlay").style.display="none";}
+function setMood(btn,mood){
+  document.querySelectorAll(".moodBtn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  let box=document.getElementById("moodHasil"); box.style.display="block";
+  if(mood=="cape") box.innerHTML="<b>Okay, cape banget ya hari ini, Fia.</b><br>Gak apa-apa. Fia gak perlu pura-pura kuat. Malam ini tugas Fia cuma istirahat.";
+  else if(mood=="lumayan") box.innerHTML="<b>Lumayan itu juga udah bagus, Fia.</b><br>Gak harus selalu seneng kok. Hari yang biasa aja itu juga termasuk hari yang berhasil Fia lewatin.";
+  else if(mood=="baik") box.innerHTML="<b>Syukur deh kalau hari ini baik, Fia.</b><br>Nikmatin ya. Istirahat juga tetep perlu, biar besok tetep baik lagi.";
+  else box.innerHTML="<b>Eh, Fia lagi seneng ya? Seneng dengernya.</b><br>Nikmatin momennya. Simpen rasa senengnya buat besok.";
+}
+let suratList=[
+"Hai, Fia. Hari ini kamu udah usaha keras, meskipun gak ada yang liat. Aku liat kok. Istirahat ya.",
+"Fia, jangan bandingin diri kamu sama orang lain hari ini. Perjalanan kamu beda. Dan kamu gak tertinggal.",
+"Fia, cape itu bukan tanda gagal. Cape itu tanda kamu beneran jalanin hari kamu.",
+"Fia, kamu gak harus menyelesaikan semuanya malam ini. Yang belum selesai, besok masih ada.",
+"Fia, hari ini mungkin berat, tapi kamu tetep pulang dengan selamat. Itu aja udah sesuatu.",
+"Fia, pelan-pelan aja. Gak usah buru-buru jadi versi terbaik.",
+"Fia, kalau kamu lagi ngerasa sendirian, inget: ada yang diam-diam doain kamu baik-baik aja.",
+"Fia, besok pagi gak harus langsung semangat. Cukup bangun, minum air, jalanin satu hal kecil dulu.",
+"Fia, kamu boleh ngeluh. Boleh kesel. Boleh cape. Semua itu manusiawi.",
+"Terima kasih ya, Fia, udah bertahan sampai hari ini. Serius. Itu bukan hal gampang.",
+"Fia, mungkin hari ini gak sempurna. Tapi kamu tetep berusaha.",
+"Fia, tidur lebih awal malam ini gak bikin kamu ketinggalan apa-apa."
 ];
-const today = new Date();
-document.getElementById('suratHarian').innerText = suratHarianList[today.getDate() % suratHarianList.length];
-const ramalanList=["Fia akan dapet kabar baik sore ini.","Hari ini ada yang kangenin Fia banget.","Fia bakal senyum sendiri pas baca ini.","Hari ini Fia bakal dapet rezeki kecil yang bikin senyum.","Ada yang mikirin Fia dari tadi pagi."];
-document.getElementById('ramalan').innerText = ramalanList[today.getDate() % ramalanList.length];
-let meter = 87 + (today.getDate() % 10);
-document.getElementById('meterText').innerText = meter + '%';
-document.getElementById('meterBar').style.width = meter + '%';
-let jamRinduJam = (today.getHours() + 14) % 24;
-document.getElementById('jamRindu').innerText = jamRinduJam + ' jam ' + today.getMinutes() + ' menit';
-function balasAuto(){
-  const v = document.getElementById('chatAuto').value.toLowerCase();
-  let balas = "Aku di sini, Fia. Cerita aja, aku dengerin.";
-  if(v.includes('sedih')) balas = "Sini cerita, sayang. Kamu gak harus kuat terus. Aku di sini.";
-  else if(v.includes('capek')) balas = "Capek ya, sayang? Istirahat dulu ya. Pelan-pelan aja.";
-  else if(v.includes('kangen')) balas = "Aku juga kangen Fia. Nanti kita ketemu ya, sayang.";
-  else if(v.includes('kesel')||v.includes('marah')) balas = "Maaf ya, sayang. Cerita aja kenapa kesel nya, aku dengerin.";
-  else if(v.includes('senang')||v.includes('bahagia')) balas = "Yeay! Fia senang, aku ikut senang! Ceritain dong apa yang bikin senang!";
-  document.getElementById('balasAutoHasil').innerText = balas;
+let suratSudah=[];
+function bukaSurat(){
+  if(suratSudah.length>=suratList.length) suratSudah=[];
+  let idx; do{ idx=Math.floor(Math.random()*suratList.length); }while(suratSudah.includes(idx));
+  suratSudah.push(idx);
+  document.getElementById("suratBox").style.display="block";
+  document.getElementById("suratText").innerText="“"+suratList[idx]+"”";
+  document.getElementById("suratKe").innerText="Surat buat Fia ke-"+suratSudah.length;
 }
-function putarRoda(){
-  const list=["Makan Seblak Bareng!","Jalan ke Braga!","Nonton Bioskop!","Jalan Sore di Dago!","Makan Bakso!","Nongkrong Santai!","Makan Mie Ayam!"];
-  const hasil = list[Math.floor(Math.random()*list.length)];
-  document.getElementById('rodaEmoji').style.transform = 'rotate(' + (Math.random()*360+720) + 'deg)';
-  setTimeout(()=>{ document.getElementById('rodaHasil').innerText = 'Hasilnya: ' + hasil; }, 800);
+function kirimCurhat(){
+  let teks=document.getElementById("curhatInput").value.toLowerCase();
+  let box=document.getElementById("chatBalas");
+  if(!teks.trim()){ box.style.display="block"; box.innerHTML="<b>Web:</b> Tulis dulu ya, Fia, apa aja yang Fia rasain."; return; }
+  box.style.display="block";
+  let balas="Makasih ya, Fia, udah cerita. Aku dengerin kok. Hari ini Fia udah ngelakuin yang terbaik yang Fia bisa. Malam ini istirahat ya.";
+  if(teks.includes("cape")||teks.includes("lelah")) balas="Iya, kedengeran cape banget ya hari ini, Fia. Wajar kok. Malam ini gak usah maksa apa-apa lagi. Mandi, makan, tidur. Itu aja udah cukup.";
+  else if(teks.includes("sedih")||teks.includes("galau")) balas="Sedih itu boleh kok, Fia. Gak usah ditahan-tahan. Kalau pengen nangis, nangis aja sebentar. Abis itu tarik napas pelan-pelan.";
+  else if(teks.includes("seneng")||teks.includes("senang")||teks.includes("bahagia")) balas="Eh, Fia lagi seneng ya? Seneng dengernya! Nikmatin ya, Fia. Simpen rasa senengnya buat besok.";
+  else if(teks.includes("kesel")||teks.includes("marah")) balas="Kesel ya, Fia? Wajar. Pasti ada yang bikin kesel hari ini. Diam dulu, tarik napas. Besok kalau udah tenang, baru dipikirin lagi.";
+  else if(teks.includes("kangen")||teks.includes("rindu")) balas="Kangen ya, Fia. Itu tandanya ada orang yang penting buat Fia. Doain aja dulu malam ini.";
+  else if(teks.includes("kerja")||teks.includes("kantor")||teks.includes("bos")) balas="Kerjaan hari ini berat ya, Fia. Aku ngerti. Tapi Fia udah nyelesaiin sebisa Fia hari ini. Pulang itu juga bagian dari kerja.";
+  box.innerHTML="<b>Fia:</b> "+document.getElementById("curhatInput").value+"<br><br><b>Web:</b> "+balas;
+  document.getElementById("curhatInput").value="";
 }
-let kadoKlik=0;
-function klikKado(){ kadoKlik++; document.getElementById('kadoCount').innerText=kadoKlik; if(kadoKlik>=10) document.getElementById('kadoMisteriIsi').style.display='block'; }
-function bukaMaaf(){ document.getElementById('kotakMaafIsi').style.display='block'; }
-function modeTenang(){ document.body.classList.add('tenang'); document.getElementById('tenangHasil').innerText='Mode tenang aktif. Tarik nafas... Hembuskan... Selamat tidur, sayang. Musik nya pelan-pelan aja ya.'; }
-function modeTenangOff(){ document.body.classList.remove('tenang'); document.getElementById('tenangHasil').innerText='Balik normal lagi, Fia.'; }
-function pelukWA(){
-  document.getElementById('pelukHasil').innerText="*peluk erat buat Fia* - Udah, lebih tenang kan?";
-  if(navigator.vibrate) navigator.vibrate(300);
-  window.open('https://wa.me/' + nomorWA + '?text=' + encodeURIComponent('Hai, ini Fia. Aku lagi pengen dipeluk nih 🧸'), '_blank');
+let kataTenang=["tarik napas, Fia","pelan-pelan, Fia","istirahat ya, Fia","Fia kuat","udah cukup, Fia","tenang ya, Fia","besok lagi, Fia","gak apa-apa, Fia"];
+function mulaiGelembung(){
+  let area=document.getElementById("bubbleArea"); area.innerHTML="";
+  document.getElementById("bubblePesan").innerText="Pencet gelembungnya, Fia!";
+  for(let i=0;i<8;i++){
+    setTimeout(()=>{
+      let b=document.createElement("div");
+      let size=45+Math.random()*35;
+      b.className="bubble"; b.style.width=size+"px"; b.style.height=size+"px"; b.style.left=Math.random()*80+"%"; b.innerText="💭";
+      b.onclick=()=>{ document.getElementById("bubblePesan").innerText="✨ "+kataTenang[Math.floor(Math.random()*kataTenang.length)]; b.remove(); };
+      area.appendChild(b);
+    }, i*700);
+  }
 }
-// LAMA
-function kirimWA(){
-  const v = document.getElementById('curhat').value.trim();
-  if(!v){ alert('Tulis dulu ya, Fia.'); return; }
-  window.open('https://wa.me/' + nomorWA + '?text=' + encodeURIComponent('Hai, ini Fia dari website. Aku mau cerita: ' + v), '_blank');
-  document.getElementById('notif').innerText = 'Udah kebuka WA nya, tinggal pencet Kirim ya, Fia.';
+let napasJalan=false;
+function mulaiNapas(){
+  if(napasJalan) return;
+  napasJalan=true;
+  let circle=document.getElementById("breathCircle");
+  let teks=document.getElementById("breathText");
+  let langkah=0;
+  function satuSiklus(){
+    if(!napasJalan) return;
+    if(langkah%3==0){
+      circle.className="breathCircle kembang";
+      circle.innerText="Tarik...";
+      teks.innerText="Tarik napas pelan-pelan... 4 detik";
+      setTimeout(()=>{langkah++; satuSiklus();},4000);
+    } else if(langkah%3==1){
+      circle.className="breathCircle";
+      circle.innerText="Tahan...";
+      teks.innerText="Tahan sebentar... 4 detik";
+      setTimeout(()=>{langkah++; satuSiklus();},4000);
+    } else {
+      circle.className="breathCircle kempis";
+      circle.innerText="Buang...";
+      teks.innerText="Buang pelan-pelan... 4 detik. Bagus, Fia.";
+      setTimeout(()=>{langkah++; satuSiklus();},4000);
+    }
+  }
+  satuSiklus();
 }
-function kirim(){ kirimWA(); }
-function kirimJurnalWA(){
-  const v = document.getElementById('jurnal').value.trim();
-  if(!v){ alert('Tulis dulu jurnal nya, Fia.'); return; }
-  window.open('https://wa.me/' + nomorWA + '?text=' + encodeURIComponent('Hai, ini jurnal Fia hari ini: ' + v), '_blank');
-  document.getElementById('jurnalHasil').innerText = 'Udah kebuka WA nya, tinggal pencet Kirim ya, Fia.';
+let daftarMakanan=[
+{nama:"Seblak! 🍲", desc:"Pedes, gurih, anget. Pas banget buat Fia yang lagi cape dan butuh yang anget-anget.", alasan:"Pangeran tau Fia suka seblak!"},
+{nama:"Nasi Goreng! 🍳", desc:"Classic. Gak pernah gagal. Pedes dikit, pake telor, pake kerupuk.", alasan:"Simple tapi ngenyangin. Kaya Fia, simple tapi bikin nyaman."},
+{nama:"Bakso! 🍜", desc:"Kuah anget, bakso kenyal, sambel dikit. Ujan-ujan enak banget.", alasan:"Biar Fia anget lagi abis pulang kerja."},
+{nama:"Mie Ayam! 🍜", desc:"Mie nya lembut, ayam nya manis gurih. Tambah pangsit biar mantap.", alasan:"Mie ayam tuh comfort food nya Fia banget!"},
+{nama:"Nasi Padang! 🍛", desc:"Rendang, ayam pop, sayur nangka. Sekali makan langsung kenyang bahagia.", alasan:"Fia butuh yang berat hari ini, biar tenaga balik lagi."},
+{nama:"Ayam Geprek! 🍗", desc:"Ayam krispi digeprek, sambel bawang pedes. Nasi anget.", alasan:"Buat Fia yang lagi kesel, pedesnya bisa jadi pelampiasan."},
+{nama:"Soto Ayam! 🍲", desc:"Kuah kuning anget, ayam suwir, soun. Bikin badan enteng.", alasan:"Kalau Fia lagi gak enak badan, soto solusinya."},
+{nama:"Dimsum! 🥟", desc:"Kecil-kecil tapi nagih. Mentai, siomay, hakau. Cocok buat ngemil cantik.", alasan:"Biar Fia ngemil sambil rebahan."},
+{nama:"Martabak Manis! 🥞", desc:"Coklat, keju, kacang. Manis-manis buat nutup hari yang pahit.", alasan:"Hari ini udah pahit, penutupnya harus manis."},
+{nama:"Roti Bakar! 🍞", desc:"Roti bakar coklat keju, plus teh anget. Simple tapi bikin tenang.", alasan:"Malam ini Fia gak usah yang berat-berat."},
+{nama:"Sate Ayam! 🍢", desc:"Sate ayam bumbu kacang, lontong, bawang goreng. Mantap!", alasan:"Fia udah kerja keras, boleh makan enak malam ini."},
+{nama:"Cilok / Cireng! 🍡", desc:"Jajanan sore yang gak pernah salah. Pedes manis gurih.", alasan:"Buat Fia yang pengen ngemil doang, gak mau makan berat."},
+{nama:"Nasi Uduk! 🍚", desc:"Nasi gurih, ayam goreng, tempe, sambel. Sarapan sampe makan malem oke.", alasan:"Nasi uduk tuh kaya pelukan. Hangat."},
+{nama:"Kopi + Snack! ☕", desc:"Kadang Fia gak laper, cuma butuh kopi sama temen ngobrol.", alasan:"Kalau gak laper, ngopi aja. Pelan-pelan."}
+];
+let kocokCount=0;
+function kocokDadu(){
+  let dadu=document.getElementById("daduEmoji");
+  let daduList=["🎲","🎯","🍜","🍛","🍲"];
+  dadu.classList.remove("goyang"); void dadu.offsetWidth; dadu.classList.add("goyang");
+  let acak=0;
+  let interval=setInterval(()=>{
+    dadu.innerText=daduList[acak % daduList.length];
+    acak++;
+    if(acak>8){
+      clearInterval(interval);
+      let pilih=daftarMakanan[Math.floor(Math.random()*daftarMakanan.length)];
+      dadu.innerText="🎲";
+      document.getElementById("makananHasil").style.display="block";
+      document.getElementById("makananNama").innerText=pilih.nama;
+      document.getElementById("makananDesc").innerText=pilih.desc;
+      document.getElementById("makananAlasan").innerText="— "+pilih.alasan;
+      kocokCount++;
+      document.getElementById("kocokCount").innerText=kocokCount;
+    }
+  },120);
 }
-function chatLangsung(){ window.open('https://wa.me/' + nomorWA + '?text=' + encodeURIComponent('Hai, ini Fia. Aku lagi buka website kamu.'), '_blank'); }
-let musikOn = true;
-function toggleMusik(){
-  const f = document.getElementById('musikFrame');
-  if(musikOn){ f.src=''; document.getElementById('btnMusik').innerText='🔇 Musik: OFF'; musikOn=false; }
-  else { f.src='https://www.youtube.com/embed/cy2avZxPH1k?autoplay=1&loop=1&playlist=cy2avZxPH1k'; document.getElementById('btnMusik').innerText='🎵 Musik: ON'; musikOn=true; }
+let lastVisit=localStorage.getItem("fia_last");
+let streak=parseInt(localStorage.getItem("fia_streak")||"0");
+let today=new Date().toDateString();
+if(lastVisit!==today){
+  if(lastVisit){
+    let d1=new Date(lastVisit); let d2=new Date(today);
+    let diff=(d2-d1)/(1000*60*60*24);
+    streak = diff===1 ? streak+1 : 1;
+  } else streak=1;
+  localStorage.setItem("fia_last",today);
+  localStorage.setItem("fia_streak",streak);
 }
-document.addEventListener('click', function(){
-  const f = document.getElementById('musikFrame');
-  if(!f.src || f.src===''){ f.src='https://www.youtube.com/embed/cy2avZxPH1k?autoplay=1&loop=1&playlist=cy2avZxPH1k'; }
-}, {once:true});
-const tglKetemu = new Date('2025-08-12');
-const diff = Math.floor((today - tglKetemu)/(1000*60*60*24));
-document.getElementById('hitungHari').innerText = diff > 0 ? diff : 123;
-const jam = today.getHours();
-if(jam>=23 || jam<5){ document.getElementById('jamTidur').innerText='Fia, udah jam segini, tidur gih. Besok cerita lagi ya.'; }
-function setTema(c){ document.body.style.background=c; }
-function toggleMalam(){ document.body.classList.toggle('malam'); }
-function bukaSuratPanjang(){ document.getElementById('suratPanjang').style.display='block'; }
-const data={
-senang:{judul:"Senang ya hari ini, Fia?",teks:"Bagus, Fia. Ceritakan apa yang bikin senang.",extra:""},
-capek:{judul:"Capek ya, Fia?",teks:"Tidak apa-apa istirahat dulu, Fia.",extra:"<span class='chip'>Istirahat 10 menit</span><span class='chip'>Minum air</span>"},
-sedih:{judul:"Sini cerita, Fia.",teks:"Fia tidak harus kuat terus.",extra:""},
-kesel:{judul:"Lagi kesal ya, Fia?",teks:"Wajar, Fia. Kalau kesalnya sama aku, tulis aja di sini.",extra:"<button class='btn-soft' onclick='hibur()'>Coba hibur Fia</button><p id='hiburHasil'></p>"}
-};
-function pilih(k,el){document.querySelectorAll('.mood').forEach(b=>b.classList.remove('active'));el.classList.add('active');const d=data[k];document.getElementById('hasil').style.display='block';document.getElementById('judul').innerText=d.judul;document.getElementById('teks').innerText=d.teks;document.getElementById('extra').innerHTML=d.extra;document.getElementById('hasil').scrollIntoView({behavior:'smooth'});}
-const kalimatList=["Pelan-pelan saja, Fia. Tidak harus selesai hari ini.","Fia sudah sejauh ini, itu bukan hal kecil.","Capek itu wajar, Fia. Istirahat bukan berarti menyerah.","Hari yang berat bukan berarti Fia gagal."];
-function acak(){document.getElementById('kalimat').innerText=kalimatList[Math.floor(Math.random()*kalimatList.length)];}
-function dadu(){const a=["Hari ini Fia harus senyum 3x","Hari ini Fia harus chat aku","Hari ini Fia harus minum air 8 gelas","Hari ini Fia harus istirahat lebih awal"];document.getElementById('daduHasil').innerText=a[Math.floor(Math.random()*a.length)];}
-function ideKencan(){const a=["Nanti kita jalan ke Braga ya, Fia","Nanti kita makan seblak bareng ya, Fia","Nanti kita nonton di bioskop ya, Fia","Nanti kita jalan sore di Dago ya, Fia"];document.getElementById('ideHasil').innerText=a[Math.floor(Math.random()*a.length)];}
-function makan(v){document.getElementById('makanHasil').innerText=v==='udah'?"Bagus, Fia. Jaga diri baik-baik ya.":"Fia, makan dulu ya. Jangan sampai telat makan.";}
-function peluk(){ pelukWA(); }
-let rindu=0; function tambahRindu(){rindu++; document.getElementById('rinduCount').innerText=rindu;}
-function kirimHarapan(){const v=document.getElementById('harapan').value;if(!v) return; document.getElementById('bintangBox').innerHTML+='<div class="bintang">⭐ '+v+'</div>'; document.getElementById('harapan').value='';}
-function cekTebak(){const v=document.getElementById('tebak').value.toLowerCase(); if(v.length>2){document.getElementById('tebakHasil').innerText='Bener, Fia! Kamu inget ya.'; bukaSurat();} else document.getElementById('tebakHasil').innerText='Coba lagi, Fia.';}
-let klik=0; function klikRahasia(){klik++; document.getElementById('klikCount').innerText=klik; if(klik>=5) document.getElementById('kotakRahasia').style.display='block';}
-function cekSuratJadwal(){const h=new Date().getHours(); if(h===0) alert('Ini surat jam 12 malam buat Fia: Selamat tidur, mimpi indah ya, Fia.'); else alert('Surat ini cuma bisa dibuka jam 12 malam, Fia. Sekarang masih jam '+h+'. Balik lagi nanti ya.');}
-function bukaSurat(){document.getElementById('surat').style.display='block';}
-function simpanJurnal(){ kirimJurnalWA(); }
-function modeDiam(){document.getElementById('modeDiamBox').style.display='block';}
-function hibur(){document.getElementById('hiburHasil').innerText="Fia itu kayak WiFi. Kalau jauh dikit, sinyal hati aku langsung lemah.";}
-function selesaiMisi(){document.getElementById('misiHasil').innerText='Yeay! Misi Fia selesai. Fia hebat!';}
-const kado=["Fia hari ini cantik banget","Fia, jangan lupa senyum","Aku bangga sama Fia","Semangat ya, Fia, aku dukung kamu","Fia, istirahat yang cukup ya","Fia gak sendirian"];
-const misi=["Fia minum air 8 gelas","Fia senyum 3x hari ini","Fia makan tepat waktu","Fia tidur sebelum jam 11","Fia chat aku 1x"];
-document.getElementById('kadoHari').innerText=kado[today.getDate()%kado.length];
-document.getElementById('misiHari').innerText=misi[today.getDate()%misi.length];
+document.getElementById("streakText").innerText="🔥 Fia udah mampir "+streak+" hari! Besok mampir lagi ya.";
 </script>
 </body>
-  </html>
+</html>
