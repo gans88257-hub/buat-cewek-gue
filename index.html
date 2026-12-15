@@ -47,6 +47,17 @@ textarea{width:100%;background:#1e1e26;border:1px solid #333;color:#fff;padding:
 .closeBtn{background:#f5c86e;color:#111;border:none;padding:13px;width:100%;border-radius:10px;font-weight:bold;margin-top:10px;cursor:pointer;font-family:sans-serif;}
 .footer{text-align:center;padding:30px;color:#777;font-size:12px;line-height:1.8;}
 .streak{font-size:13px;color:#f5c86e;font-family:sans-serif;margin-top:10px;}
+.loveArea{height:240px;background:#0f0f12;border:1px solid #26262e;border-radius:14px;position:relative;overflow:hidden;margin-top:12px;}
+.loveFly{position:absolute;cursor:pointer;font-size:26px;animation:terbang 7s linear forwards;transition:transform .2s;user-select:none;}
+.loveFly:active{transform:scale(1.4);}
+@keyframes terbang{from{transform:translateY(240px) rotate(-10deg);opacity:0;}10%{opacity:1;}to{transform:translateY(-90px) rotate(10deg);opacity:0;}}
+.lovePesan{background:#1e1e26;border:1px solid #f5c86e88;border-radius:14px;padding:22px;margin-top:14px;display:none;line-height:1.9;}
+.lovePesan b{color:#f5c86e;}
+#introKetik{position:fixed;inset:0;background:#0f0f12;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;}
+#ketikText{color:#fff;font-size:24px;line-height:1.6;min-height:130px;max-width:500px;font-family:Georgia,serif;}
+.kursor{color:#f5c86e;animation:kedip 0.8s infinite;}
+@keyframes kedip{0%,100%{opacity:1;}50%{opacity:0;}}
+#btnMasukIntro{display:none;background:#f5c86e;color:#111;border:0;padding:15px 35px;border-radius:30px;font-size:17px;font-weight:bold;margin-top:25px;cursor:pointer;font-family:sans-serif;}
 </style>
 </head>
 <body>
@@ -110,6 +121,15 @@ textarea{width:100%;background:#1e1e26;border:1px solid #333;color:#fff;padding:
 </div>
 
 <div class="card">
+<h2>04B — LOVE TERBANG 💛</h2>
+<p>Kalau kepala lagi penuh, pencet love yang terbang ini. Satu love, satu kalimat. Dibaca pelan-pelan aja. Gak usah buru-buru.</p>
+<button class="bigBtn" onclick="mulaiLove()">Mulai Terbangin Love</button>
+<div class="loveArea" id="loveArea"><p style="text-align:center;padding-top:95px;color:#777;font-size:13px;">Pencet tombol di atas dulu</p></div>
+<div class="lovePesan" id="lovePesan"></div>
+<p style="font-size:12px;color:#888;text-align:center;margin-top:10px;">Udah dipencet <span id="loveCount">0</span> love hari ini.</p>
+</div>
+
+<div class="card">
 <h2>05 — NAPAS BARENG 🫁</h2>
 <p>Kalau napas kamu lagi pendek-pendek karena kebanyakan mikir, ikutin lingkaran ini. Tarik, tahan, buang. Gak usah mikir yang lain dulu selama satu menit. Cuma napas.</p>
 <div class="breathCircle" id="breathCircle">Pencet Mulai</div>
@@ -152,6 +172,18 @@ textarea{width:100%;background:#1e1e26;border:1px solid #333;color:#fff;padding:
 <p>Terima kasih ya udah bertahan sampai hari ini. Mungkin gak ada yang bilang ini ke kamu hari ini, jadi biar web ini yang bilang. <b>Kamu udah berusaha keras. Istirahat yang enak ya.</b></p>
 </div>
 
+<div class="card">
+<h2>10 — TEBAK-TEBAKAN BUAT SAYANG 🎲</h2>
+<p>Kalau lagi mumet, main ini. Jawab dulu di kepala, baru pencet liat jawaban. 50 soal, gak akan habis. Dijamin senyum-senyum sendiri.</p>
+<div id="tebakBox" style="background:#1e1e26;border-radius:12px;padding:22px;margin-top:12px;">
+<p id="tebakSoal" style="font-size:17px;color:#fff;"></p>
+<p id="tebakJawaban" style="display:none;margin-top:12px;color:#f5c86e;line-height:1.9;"></p>
+</div>
+<button class="bigBtn" onclick="lihatJawaban()">Lihat Jawaban 👀</button>
+<button class="bigBtn" onclick="tebakBerikutnya()" style="background:#1e1e26;color:#f5c86e;border:1px solid #f5c86e;">Soal Berikutnya ➡️</button>
+<p style="font-size:12px;color:#888;text-align:center;margin-top:10px;">Soal ke-<span id="tebakNomor">1</span> dari 50 • Udah jawab <span id="tebakCount">0</span> soal</p>
+</div>
+
 <div class="overlay" id="capeOverlay">
 <div class="popup">
 <h2 style="color:#ff8a8a;">Okay. Tarik napas dulu.<br>Kita pelan-pelan aja malam ini.</h2>
@@ -164,6 +196,15 @@ textarea{width:100%;background:#1e1e26;border:1px solid #333;color:#fff;padding:
 </div>
 
 <div class="footer">Dibuat khusus buat Sayang.<br>Dibaca berulang-ulang kalau hari nya berat.<br><br>— Dari Pangeran 👑<br><span style="font-size:11px;color:#999;">yang selalu doain Sayang baik-baik aja.</span></div>
+
+<audio id="lagu" loop><source src="lagu.mp3" type="audio/mpeg"></audio>
+
+<div id="introKetik">
+  <div style="font-size:55px">💌</div>
+  <div id="ketikText"></div>
+  <button id="btnMasukIntro" onclick="masukIntro()">Masuk, Aku Cape 😮‍💨</button>
+  <p style="color:#777;font-size:12px;margin-top:15px;">Dari Pangeran 👑</p>
+</div>
 
 <script>
 function openCape(){document.getElementById("capeOverlay").style.display="block";window.scrollTo(0,0);}
@@ -200,7 +241,6 @@ function bukaSurat(){
   document.getElementById("suratText").innerText="“"+suratList[idx]+"”";
   document.getElementById("suratKe").innerText="Surat buat Sayang ke-"+suratSudah.length;
 }
-// === BOT PANGERAN ===
 let riwayatChat=[];
 function pangeranNgetik(callback){
   let box=document.getElementById("chatBalas");
@@ -298,6 +338,51 @@ function mulaiGelembung(){
     }, i*700);
   }
 }
+let kataLove = [
+"Sayang, kalau hari ini kamu ngerasa cape banget, itu bukan karena kamu lemah. Itu karena dari pagi kamu udah berusaha, meskipun gak ada yang liat. Bangun pagi, berangkat, ngadepin banyak orang, ngerjain banyak hal, terus pulang dengan badan yang udah gak sekuat tadi pagi. Dan kamu jalanin itu semua tanpa banyak ngeluh. Malam ini, kamu gak harus jadi kuat lagi. Cukup istirahat. Besok, kita jalan lagi pelan-pelan.",
+"Sayang, kamu gak ketinggalan apa-apa kok kalau kamu berhenti sebentar malam ini. Dunia gak akan runtuh cuma karena kamu tidur lebih awal. Chat bisa dibales besok. Kerjaan bisa dilanjut besok. Tapi badan kamu, kalau dipaksa terus, yang capek kamu juga. Jadi malam ini, berhenti dulu ya. Mandi air hangat, makan yang bener, terus tidur. Tiga itu aja udah cukup.",
+"Sayang, mungkin hari ini ada yang bikin kamu ngerasa gak dihargai. Udah usaha keras, tapi kayaknya gak ada yang sadar. Aku ngerti, itu rasanya sepi. Tapi dengerin ya, usaha kamu itu bukan sia-sia. Cuma mungkin hari ini bukan hari dimana orang lain sadar. Gak apa-apa. Yang penting kamu tau, kamu udah ngelakuin yang terbaik dengan tenaga yang kamu punya hari ini. Dan itu cukup.",
+"Sayang, kalau kamu lagi ngerasa sendirian, padahal di sekeliling kamu rame, itu wajar. Cape itu kadang bikin kita ngerasa jauh dari semua orang, meskipun kita lagi di tengah keramaian. Kamu gak aneh. Kamu cuma lagi butuh tenang sebentar. Di sini, kamu gak perlu pura-pura baik-baik aja. Diem aja juga boleh. Aku di sini, nemenin.",
+"Sayang, kamu gak harus menyelesaikan semuanya malam ini. Yang belum selesai, biarin belum selesai dulu. Yang belum beres, bukan berarti kamu gagal. Berarti kamu manusia, dan hari ini tenaga kamu ada batasnya. Besok masih ada waktu. Besok masih bisa dilanjutin. Malam ini, yang paling penting itu kamu tidur dengan tenang.",
+"Sayang, kalau kamu lagi banyak mikir sampe susah tidur, coba tarik napas pelan-pelan. Yang kamu pikirin sekarang, sebagian besar itu belum tentu kejadian. Kamu cuma lagi cape, jadi semuanya kerasa lebih berat dari aslinya. Besok pagi, pas badan udah istirahat, masalahnya akan kerasa lebih kecil. Percaya deh. Sekarang, istirahat dulu.",
+"Sayang, terima kasih ya udah bertahan sampai hari ini. Serius, ini bukan kalimat basa-basi. Bertahan di hari yang berat itu bukan hal gampang. Banyak orang yang nyerah di tengah jalan. Tapi kamu tetap jalan, tetap pulang dengan selamat. Itu aja udah sesuatu. Malam ini, kamu boleh bangga sama diri kamu sendiri, meskipun cuma sedikit.",
+"Sayang, kamu boleh ngeluh. Boleh kesel. Boleh cape. Semua itu manusiawi. Kamu bukan robot yang harus selalu kuat dan selalu senyum. Kalau hari ini kamu ngerasa gak baik-baik aja, yaudah, terima aja. Gak usah dimarahin diri sendiri. Kamu udah berusaha. Malam ini, maafin diri sendiri ya, terus istirahat.",
+"Sayang, pelan-pelan aja. Gak usah buru-buru jadi versi terbaik. Gak usah buru-buru sembuh dari cape. Cape itu bukan sesuatu yang harus langsung hilang malam ini juga. Dibawa istirahat aja. Besok, pelan-pelan, tenaga kamu balik lagi. Kamu gak lagi lomba sama siapa-siapa. Jalan kamu, kecepatan kamu, itu udah cukup.",
+"Sayang, kalau hari ini kamu ngerasa gak ada yang peduli, inget, ada yang diam-diam doain kamu baik-baik aja. Gak selalu keliatan, gak selalu ngomong, tapi doanya ada. Termasuk yang bikin web ini. Jadi kalau malam ini kamu ngerasa sendirian, buka web ini lagi. Baca lagi. Aku di sini."
+];
+let loveSudah = [];
+let loveCount = 0;
+function mulaiLove(){
+  let area = document.getElementById("loveArea");
+  area.innerHTML = "";
+  document.getElementById("lovePesan").style.display = "none";
+  document.getElementById("lovePesan").innerHTML = "";
+  for(let i=0;i<10;i++){
+    setTimeout(()=>{
+      let b = document.createElement("div");
+      b.className = "loveFly";
+      let loves = ["💛","❤️","💖","🧡"];
+      b.innerText = loves[Math.floor(Math.random()*loves.length)];
+      b.style.left = (Math.random()*85) + "%";
+      b.style.fontSize = (24 + Math.random()*18) + "px";
+      b.onclick = ()=>{
+        if(loveSudah.length >= kataLove.length) loveSudah = [];
+        let idx; do{ idx = Math.floor(Math.random()*kataLove.length); }while(loveSudah.includes(idx));
+        loveSudah.push(idx);
+        loveCount++;
+        document.getElementById("loveCount").innerText = loveCount;
+        let box = document.getElementById("lovePesan");
+        box.style.display = "block";
+        box.innerHTML = "<b>Buat Sayang 💛</b><br><br>" + kataLove[idx];
+        box.scrollIntoView({behavior:"smooth", block:"nearest"});
+        b.remove();
+      };
+      area.appendChild(b);
+      setTimeout(()=>{ if(b.parentNode) b.remove(); }, 7000);
+    }, i*800);
+  }
+  setTimeout(()=>{ if(document.getElementById("loveArea") && document.getElementById("loveArea").children.length < 3) mulaiLove(); }, 9000);
+}
 let napasJalan=false;
 function mulaiNapas(){
   if(napasJalan) return;
@@ -377,6 +462,108 @@ if(lastVisit!==today){
   localStorage.setItem("sayang_streak",streak);
 }
 document.getElementById("streakText").innerText="🔥 Sayang udah mampir "+streak+" hari! Besok mampir lagi ya.";
+let teksKetik = "Halo cantik,\ngimana dengan dunia kamu?\npasti cape ya...\nhemmm, kalo cape\nkamu bisa pencet tombol di bawah ini.";
+let iKetik = 0;
+let elKetik = document.getElementById("ketikText");
+function ngetikIntro(){
+  if(iKetik < teksKetik.length){
+    let ch = teksKetik[iKetik];
+    if(ch === "\n") elKetik.innerHTML += "<br>";
+    else elKetik.innerHTML += ch;
+    iKetik++;
+    elKetik.innerHTML = elKetik.innerHTML.replace('<span class="kursor">|</span>','');
+    elKetik.innerHTML += '<span class="kursor">|</span>';
+    setTimeout(ngetikIntro, 55);
+  } else {
+    elKetik.innerHTML = elKetik.innerHTML.replace('<span class="kursor">|</span>','');
+    document.getElementById("btnMasukIntro").style.display = "block";
+  }
+}
+window.addEventListener("load", ()=>{ setTimeout(ngetikIntro, 500); });
+function masukIntro(){
+  let lagu = document.getElementById("lagu");
+  if(lagu) lagu.play().catch(()=>{});
+  document.getElementById("introKetik").style.display = "none";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+// TEBAK-TEBAKAN 50
+let tebakList = [
+{q:"Apa yang makin dipencet makin banyak, tapi makin ditahan makin hilang?", a:"Senyum.", p:"Senyum itu kayak gitu. Makin kamu bagi, makin banyak yang balik ke kamu. Hari ini, coba senyum sekali aja, buat diri kamu sendiri. Gak harus ada alasan. Kadang senyum kecil itu cukup buat bikin hari yang berat jadi sedikit lebih ringan."},
+{q:"Apa bedanya kamu sama jam dinding?", a:"Kalau jam dinding bikin orang liat waktu, kalau kamu bikin orang lupa waktu.", p:"Bukan gombal, tapi beneran. Kalau lagi cape, waktu itu kerasa lama banget. Tapi kalau lagi sama orang yang bikin tenang, waktu kerasa cepet. Semoga web ini bisa jadi tempat yang bikin waktu kamu kerasa lebih pelan dan lebih tenang malam ini."},
+{q:"Kenapa orang cape suka liat langit?", a:"Karena langit gak pernah nanya 'kamu kenapa?', dia cuma nemenin.", p:"Kadang kita gak butuh ditanya, cuma butuh ditemenin. Makanya web ini dibuat kayak langit. Gak nanya macem-macem, cuma nemenin kamu baca pelan-pelan sampe ngantuk."},
+{q:"Apa yang dibawa pulang tapi gak keliatan, beratnya bisa sampai ke mimpi?", a:"Pikiran.", p:"Pikiran yang dibawa pulang dari kerja itu yang paling berat. Udah pulang, badan di rumah, tapi kepala masih di kantor. Malam ini, taruh dulu pikiran itu di luar kamar. Besok pagi baru diambil lagi, kalau masih perlu."},
+{q:"Kota apa yang paling sabar?", a:"Kota Semarang, karena selalu 'semarang' menunggu kamu istirahat.", p:"Maaf, agak maksa. Tapi intinya, sabar itu bukan nunggu tanpa ngapa-ngapain. Sabar itu istirahat dulu biar besok bisa jalan lagi. Kamu udah sabar banget hari ini, sekarang giliran istirahat."},
+{q:"Apa yang kalau dipegang bikin tenang, kalau dilepas bikin panik?", a:"HP yang lagi lowbat, sama tangan orang yang kita sayang.", p:"Bercanda. Tapi beneran, yang bikin tenang itu bukan HP, tapi tau ada yang peduli. Malam ini, HP nya di-charge, hati nya juga di-charge. Caranya? Tidur yang bener."},
+{q:"Binatang apa yang paling rajin kerja tapi gak pernah ngeluh?", a:"Semut. Tapi kamu lebih hebat, karena kamu kerja sambil ngeluh dalam hati tapi tetep jalan.", p:"Ngeluh itu wajar. Yang gak wajar itu ngeluh terus tapi gak istirahat. Kamu udah kerja keras, ngeluh dikit itu hak kamu. Abis ngeluh, istirahat ya."},
+{q:"Kenapa bantal itu pahlawan?", a:"Karena dia yang nampung semua air mata dan semua overthinking tanpa pernah protes.", p:"Malam ini, cerita aja ke bantal. Kalau udah capek mikir, taruh kepala di bantal, matiin lampu. Besok pagi, bantal akan tetep di situ, dan kamu akan bangun dengan kepala yang lebih ringan."},
+{q:"Apa yang paling susah dicari pas lagi cape?", a:"Alasan buat tetep semangat.", p:"Makanya gak usah dicari. Semangat itu gak harus dicari setiap hari. Ada hari dimana tugas kita cuma bertahan. Dan bertahan aja itu udah cukup hebat."},
+{q:"Kenapa kopi pahit tetep diminum?", a:"Karena hidup juga pahit, tapi tetep dijalanin.", p:"Kamu itu kayak kopi. Pahitnya ada, tapi bikin orang yang kenal kamu jadi ketagihan sama ketenangan kamu. Malam ini, bikin kopi atau teh anget, duduk sebentar, jangan mikirin apa-apa dulu."},
+{q:"Apa yang jalannya pelan tapi sampainya pasti?", a:"Kamu yang lagi jalan pelan-pelan menuju versi kamu yang lebih tenang.", p:"Gak usah buru-buru. Yang jalan pelan itu bukan ketinggalan, dia cuma lagi nikmatin jalan nya sambil jaga tenaga. Kamu udah sejauh ini, itu udah jauh banget dari titik kamu mulai."},
+{q:"Benda apa yang bisa bikin orang nangis dan ketawa dalam 5 detik?", a:"Chat dari mantan, dan chat dari Pangeran di web ini.", p:"Bedanya, yang satu bikin kamu inget masa lalu, yang satu bikin kamu inget kalau kamu layak diperlakukan dengan tenang. Pilih yang kedua aja malam ini."},
+{q:"Kenapa hari Senin kerasa paling berat?", a:"Karena Senin itu kayak alarm, dia gak salah, tapi dia yang selalu disalahin.", p:"Senin gak salah, kerjaan juga gak salah. Yang salah itu kita yang lupa istirahat di hari Minggu. Jadi minggu ini, janji ya, istirahatnya jangan di-skip."},
+{q:"Apa yang gak bisa dibeli tapi bisa bikin kaya?", a:"Waktu istirahat yang cukup.", p:"Orang kaya beneran itu bukan yang punya banyak uang, tapi yang bisa tidur nyenyak tanpa mikirin kerjaan. Malam ini, jadilah orang kaya. Tidur nyenyak."},
+{q:"Kenapa kita harus makan walau gak laper?", a:"Karena badan itu kayak HP, kalau gak di-charge, dia mati di tengah jalan.", p:"Kamu hari ini udah banyak ngeluarin tenaga. Jangan lupa isi lagi. Makan yang bener, minum air yang cukup. Jangan nunggu laper banget baru makan."},
+{q:"Apa bedanya capek fisik sama capek hati?", a:"Capek fisik sembuh pake tidur, capek hati sembuh pake didengerin.", p:"Makanya di web ini ada tempat cerita. Kamu gak harus cerita panjang, cerita satu kalimat aja cukup. Yang penting ada yang dengerin, meskipun cuma lewat tulisan."},
+{q:"Kenapa hujan itu romantis?", a:"Karena hujan ngajarin kita, gak semua yang jatuh itu gagal. Ada yang jatuh buat nyuburin.", p:"Kamu hari ini mungkin ngerasa jatuh, gagal, gak sesuai rencana. Tapi siapa tau, jatuh nya kamu hari ini itu lagi nyuburin kamu buat tumbuh lebih kuat besok."},
+{q:"Apa yang paling mahal di dunia tapi gratis?", a:"Pelukan yang tulus sama tidur yang nyenyak.", p:"Dua-duanya gratis, dua-duanya susah didapet pas lagi cape. Malam ini, peluk guling dulu yang erat, terus tidur. Besok, pelukan yang beneran akan datang."},
+{q:"Kenapa kita suka scroll HP padahal udah ngantuk?", a:"Karena kita takut ketinggalan sesuatu, padahal yang ketinggalan itu tidur kita sendiri.", p:"Malam ini, coba taruh HP agak jauh. Gak akan ada yang hilang kok kalau kamu tidur 1 jam lebih awal. Yang ada, besok kamu bangun dengan kepala yang lebih jernih."},
+{q:"Apa yang bisa terbang tanpa sayap?", a:"Waktu, dan pikiran yang overthinking.", p:"Waktu terbang gak bisa ditahan, tapi pikiran bisa. Caranya? Tulis apa yang kamu pikirin. Kalau udah ditulis, pikiran itu jadi berhenti terbang kemana-mana."},
+{q:"Kenapa orang bilang 'istirahat itu bukan males'?", a:"Karena HP aja kalau dipake terus panas dan lemot, apalagi manusia.", p:"Kamu bukan HP, tapi kamu juga butuh di-charge. Kalau udah panas, berhenti dulu. Dinginin kepala, minum air, tarik napas."},
+{q:"Apa yang makin dibagi makin nambah?", a:"Ilmu, kebaikan, dan cerita tentang cape hari ini kalau diceritain ke orang yang tepat.", p:"Cerita itu bukan beban buat orang yang dengerin, kalau orangnya tepat. Di sini, cerita kamu gak akan jadi beban. Cerita aja."},
+{q:"Kenapa kita ngerasa hari ini lebih berat dari kemarin?", a:"Karena kemarin kita bawa beban kemarin, hari ini kita bawa beban kemarin + hari ini.", p:"Makanya malam ini, taruh beban kemarin. Jangan dibawa ke besok. Besok bawa beban besok aja, itu udah cukup berat."},
+{q:"Buah apa yang paling sabar?", a:"Buah kesabaran, rasanya pahit di awal, manis di akhir.", p:"Kamu lagi di fase pahitnya. Tapi percaya deh, manisnya akan datang. Gak harus besok, gak harus minggu depan, tapi dia akan datang."},
+{q:"Kenapa kita harus mandi walau cape?", a:"Karena mandi itu bukan cuma bersihin badan, tapi juga bersihin pikiran yang nempel seharian.", p:"Coba mandi air hangat malam ini. Gak usah lama-lama. Rasain airnya. Itu cara paling simpel buat bilang ke badan kamu, 'hari ini udah selesai'."},
+{q:"Apa yang gak pernah tidur tapi selalu ngantuk?", a:"Kamu yang bilang '5 menit lagi' tapi scroll HP sampe 2 jam.", p:"Ngaku aja. Kita semua pernah gitu. Malam ini, 5 menit lagi nya beneran 5 menit ya. Abis itu tidur."},
+{q:"Kenapa bintang keliatan kecil padahal gede?", a:"Karena jarak. Sama kayak masalah, kalau dilihat dari jauh, dia keliatan kecil.", p:"Masalah kamu hari ini kerasa gede karena kamu terlalu deket sama dia. Coba mundur selangkah. Tidur dulu. Besok dilihat lagi dari jauh, dia akan keliatan lebih kecil."},
+{q:"Apa yang bisa bikin orang kuat tanpa olahraga?", a:"Alasan. Kalau alasannya kuat, orang cape pun bisa tetep jalan.", p:"Alasan kamu kuat itu bukan karena kamu harus kuat, tapi karena kamu punya orang-orang yang kamu sayang. Dan kamu juga disayang. Itu cukup."},
+{q:"Kenapa kita suka kangen sama orang yang jauh?", a:"Karena kangen itu tanda kalau ada yang berarti.", p:"Kalau kamu lagi kangen, itu bukan kelemahan. Itu tanda kalau hati kamu masih bisa ngerasain. Itu hal yang bagus, bukan hal yang harus disembunyiin."},
+{q:"Apa yang paling susah dilupain?", a:"Kata-kata yang nyakitin pas kita lagi cape.", p:"Makanya kalau lagi cape, jangan ngambil keputusan, jangan bales chat pake emosi. Diam dulu. Tidur dulu. Besok, kata-kata yang keluar akan lebih tenang."},
+{q:"Kenapa kita harus bilang makasih ke diri sendiri?", a:"Karena diri sendiri yang paling tau secape apa kita hari ini, tapi tetep jalan.", p:"Malam ini, bilang makasih ke diri sendiri. 'Makasih ya udah bertahan hari ini.' Kalimat simpel, tapi efeknya besar."},
+{q:"Apa yang bikin orang betah di rumah?", a:"Bukan rumahnya, tapi rasa tenangnya.", p:"Semoga web ini bisa jadi rumah kedua buat kamu. Tempat dimana kamu bisa dateng kapan aja pas lagi cape, tanpa harus dandan, tanpa harus pura-pura baik-baik aja."},
+{q:"Kenapa kita takut gagal?", a:"Karena kita pikir gagal itu akhir, padahal gagal itu cuma jeda.", p:"Hari ini gagal, besok bisa coba lagi. Hari ini gak sempurna, besok bisa diperbaiki. Gak ada yang selesai dalam satu hari."},
+{q:"Apa yang lebih berat dari beban kerja?", a:"Beban yang gak diceritain ke siapa-siapa.", p:"Beban yang dipendem sendiri itu yang paling berat. Makanya cerita. Gak harus ke semua orang, ke satu orang aja cukup. Atau ke web ini juga boleh."},
+{q:"Kenapa kita harus pelan-pelan?", a:"Karena yang buru-buru itu biasanya yang paling cepet cape.", p:"Pelan-pelan bukan berarti ketinggalan. Pelan-pelan itu cara buat sampe tujuan dengan selamat, tanpa kehabisan tenaga di tengah jalan."},
+{q:"Apa yang gak bisa diulang tapi selalu dikangenin?", a:"Waktu istirahat yang ke-skip karena kerjaan.", p:"Waktu yang udah lewat gak bisa diulang. Tapi waktu istirahat malam ini masih bisa diselametin. Jangan di-skip lagi ya."},
+{q:"Kenapa kita suka lagu sedih pas lagi sedih?", a:"Karena lagu sedih itu kayak temen yang bilang 'aku ngerti' tanpa banyak ngomong.", p:"Makanya di web ini ada lagu. Biar kamu gak ngerasa sendirian pas lagi dengerin lagu sedih. Ada yang nemenin."},
+{q:"Apa yang bikin orang keliatan cantik walau lagi cape?", a:"Ketulusan. Orang yang tulus itu cantiknya gak luntur sama cape.", p:"Kamu hari ini cape, tapi kamu tetep keliatan berusaha. Itu yang bikin kamu beda. Cape gak ngurangin cantik kamu sama sekali."},
+{q:"Kenapa kita harus tidur lebih awal?", a:"Karena besok pagi, versi kamu yang lebih tenang itu nungguin kamu.", p:"Versi kamu yang besok pagi itu tergantung sama tidur kamu malam ini. Kasih dia hadiah, tidur yang cukup."},
+{q:"Apa yang paling susah dijaga?", a:"Mood pas lagi cape dan laper.", p:"Dua kombinasi itu yang paling berbahaya. Makanya kalau lagi cape + laper, jangan ngambil keputusan penting. Makan dulu, istirahat dulu, baru mikir."},
+{q:"Kenapa kita harus ketawa walau gak lucu?", a:"Karena ketawa itu bukan karena lucu, tapi karena kita butuh napas yang lebih lega.", p:"Ketawa kecil aja cukup. Gak harus ngakak. Senyum aja udah bikin dada lebih lega. Coba sekarang, senyum 3 detik."},
+{q:"Apa yang bisa bikin hari buruk jadi sedikit lebih baik?", a:"Satu pesan 'kamu udah berusaha keras hari ini'.", p:"Nah, ini pesan itu. Kamu udah berusaha keras hari ini. Serius. Gak ada yang bisa bilang sebaliknya."},
+{q:"Kenapa kita harus punya tempat cerita?", a:"Karena kepala manusia itu bukan gudang, dia gak bisa nyimpen semuanya sendirian.", p:"Kepala yang penuh itu harus dikeluarin isinya, pelan-pelan. Kalau gak, dia akan penuh dan meledak. Cerita itu cara ngeluarinnya."},
+{q:"Apa yang bikin orang jadi kuat?", a:"Bukan karena dia gak pernah jatuh, tapi karena dia pernah jatuh dan tetep bangun.", p:"Kamu udah jatuh berkali-kali, tapi kamu tetep bangun. Itu bukan hal kecil. Itu hal yang harus kamu banggain."},
+{q:"Kenapa kita harus bilang 'gak apa-apa' ke diri sendiri?", a:"Karena kadang cuma diri sendiri yang bisa nenangin diri sendiri.", p:"Malam ini, bilang ke diri sendiri, 'gak apa-apa, hari ini udah cukup'. Ulangi sampe kamu percaya."},
+{q:"Apa yang paling ditunggu pas pulang kerja?", a:"Bukan kasur, tapi kalimat 'selamat datang, istirahat ya'.", p:"Selamat datang, Sayang. Istirahat ya. Hari ini udah selesai. Kamu udah pulang dengan selamat. Itu aja udah cukup."},
+{q:"Kenapa kita harus berhenti bandingin diri sama orang lain?", a:"Karena kita cuma liat hasil orang lain, tapi kita ngerasain proses kita sendiri yang berat.", p:"Jangan bandingin proses kamu yang berat sama hasil orang lain yang keliatan ringan. Jalan kamu beda, beban kamu beda, dan kamu tetep jalan."},
+{q:"Apa yang bikin orang jadi dewasa?", a:"Bukan umur, tapi cara dia ngadepin cape tanpa nyalahin siapa-siapa.", p:"Kamu udah dewasa banget hari ini. Cape, tapi gak nyalahin siapa-siapa. Kamu cuma diam dan tetep jalan. Itu dewasa."},
+{q:"Kenapa kita harus percaya kalau besok akan lebih baik?", a:"Karena hari ini udah kita lewatin, dan kita masih di sini.", p:"Buktinya kamu masih di sini, masih baca web ini. Itu bukti kalau kamu bisa ngelewatin hari yang berat. Besok, kamu juga akan bisa."},
+{q:"Apa penutup yang paling pas buat hari yang cape?", a:"Tidur, dengan perasaan 'aku udah berusaha, dan itu cukup'.", p:"Malam ini, tidur dengan perasaan itu ya. Kamu udah berusaha. Kamu udah cukup. Besok kita jalan lagi, pelan-pelan."}
+];
+let tebakIdx = 0;
+let tebakSudahLihat = false;
+let tebakCount = 0;
+function tampilTebak(){
+  document.getElementById("tebakSoal").innerText = "Soal " + (tebakIdx+1) + ": " + tebakList[tebakIdx].q;
+  document.getElementById("tebakJawaban").style.display = "none";
+  document.getElementById("tebakJawaban").innerHTML = "";
+  document.getElementById("tebakNomor").innerText = tebakIdx+1;
+  tebakSudahLihat = false;
+}
+function lihatJawaban(){
+  if(tebakSudahLihat) return;
+  tebakSudahLihat = true;
+  tebakCount++;
+  document.getElementById("tebakCount").innerText = tebakCount;
+  let box = document.getElementById("tebakJawaban");
+  box.style.display = "block";
+  box.innerHTML = "<b>Jawaban: " + tebakList[tebakIdx].a + "</b><br><br>" + tebakList[tebakIdx].p;
+}
+function tebakBerikutnya(){
+  tebakIdx = (tebakIdx + 1) % tebakList.length;
+  tampilTebak();
+  document.getElementById("tebakBox").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+tampilTebak();
 </script>
 </body>
-  </html>
+</html>
