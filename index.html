@@ -3,270 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buat Sayang 💛</title>
+<title>Buat Kamu ❤️</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#111118;color:#e8e8e8;font-family:Arial,sans-serif;padding:16px;padding-bottom:80px;overflow-x:hidden}
-h1{font-size:24px;text-align:center;line-height:1.5}
-h2{font-size:18px;margin:0 0 12px;line-height:1.4}
-.card{background:#1e1e26;border:1px solid #333;border-radius:18px;padding:20px;margin:14px 0;position:relative;z-index:5;overflow:hidden}
-.card p{margin:0 0 14px 0;line-height:1.9;text-align:left;word-spacing:2px;white-space:normal}
-button{background:#ffd166;color:#111;border:0;padding:13px 16px;border-radius:12px;font-weight:bold;width:100%;margin-top:14px;cursor:pointer;font-size:15px}
-button:active{transform:scale(.98)}
-input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #444;background:#111118;color:#fff;font-size:15px}
-.small{font-size:12px;color:#888;text-align:center}
-.center{text-align:center}
-#intro{position:fixed;inset:0;background:#111118;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
-#intro h1{font-size:24px;min-height:160px;line-height:1.6}
-.heart{position:fixed;bottom:-20px;animation:naik 4s linear forwards;z-index:10;pointer-events:auto;cursor:pointer}
-@keyframes naik{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
-.kata-video{background:#111118;border-left:3px solid #ffd166;padding:14px;border-radius:10px;line-height:1.9;font-style:italic;margin-top:14px;text-align:left;white-space:normal}
-.love-teks{position:fixed;bottom:-30px;z-index:1;pointer-events:none;background:rgba(255,209,102,.85);color:#111;padding:6px 10px;border-radius:16px;font-size:11px;font-weight:bold;max-width:180px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.3);animation:naikTeks 6s linear forwards;opacity:.8}
-@keyframes naikTeks{to{transform:translateY(-110vh);opacity:0}}
-#popupLove{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
-#popupIsi{background:#1e1e26;border:2px solid #ffd166;border-radius:20px;padding:24px;text-align:center;max-width:340px;line-height:1.9}
-.penutup-p{margin:0 0 16px 0 !important;line-height:2 !important;font-size:15px !important;text-align:left !important;white-space:normal !important;word-spacing:3px !important}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui;background:#0f0f0f;color:#fff;text-align:center;min-height:100vh}
+.hidden{display:none!important}
+#intro{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px;background:linear-gradient(180deg,#1a0f14,#0f0f0f)}
+#ketik{font-size:18px;line-height:1.8;min-height:150px;text-align:left;background:#1c1c1c;border:1px solid #333;border-radius:16px;padding:18px;max-width:520px;margin:16px auto;width:100%}
+.btn{padding:15px 20px;border:0;border-radius:12px;background:#ff4d6d;color:#fff;font-weight:800;font-size:16px;cursor:pointer;width:100%;max-width:520px;margin:8px auto}
+.btn2{background:#fff;color:#000}
+.nav{display:flex;gap:8px;justify-content:center;padding:12px;position:sticky;top:0;background:#0f0f0f;z-index:10}
+.nav button{flex:1;padding:12px;border-radius:999px;border:1px solid #333;background:#1c1c1c;color:#fff;font-size:13px;cursor:pointer;max-width:180px}
+.nav button.active{background:#ff4d6d;border-color:#ff4d6d;font-weight:800}
+.page{max-width:560px;margin:0 auto;padding:16px 18px 80px;text-align:left}
+.page h2{font-size:22px;text-align:center} .label{text-align:center;color:#ff8fa3;font-size:12px;font-weight:700}
+.teks{font-size:17px;line-height:1.9;white-space:pre-wrap;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:16px;padding:20px;min-height:300px}
+.controls{position:fixed;bottom:0;left:0;right:0;background:#111;padding:10px;display:flex;gap:8px;justify-content:center;border-top:1px solid #222}
+.controls button{padding:11px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+.kecil{font-size:12px;color:#aaa;text-align:center;margin-top:10px}
 </style>
 </head>
 <body>
-
-<div id="popupLove" onclick="tutupPopup()">
-<div id="popupIsi" onclick="event.stopPropagation()">
-<div style="font-size:50px">💛</div>
-<h2>Buat Kamu...</h2>
-<p id="popupTeks" style="line-height:1.9"></p>
-<button onclick="tutupPopup()">Tutup 💛</button>
-<button onclick="loveLagi()" style="background:#fff">Love Lagi 💛</button>
-</div>
-</div>
-
 <div id="intro">
-<h1 id="ketik"></h1>
-<p style="color:#aaa">Ada sesuatu buat kamu...</p>
-<p class="small">Psst... pencet love yang terbang ya, ada kata-kata buat kamu 💛</p>
-<button onclick="mulai()" style="max-width:300px">Buka 💛</button>
+<div style="font-size:60px">❤️</div>
+<h1>Buat Kamu</h1>
+<p style="color:#aaa">Ada 3 surat buat kamu. Baca pelan-pelan ya.</p>
+<div id="ketik">...</div>
+<button class="btn" onclick="bukaWeb()">▶️ Klik Buat Buka - Ada Musik + Suara</button>
+<p class="kecil">Klik 1x, musik + suara langsung jalan. Pake earphone biar lebih kerasa.</p>
 </div>
-
-<h1>Halo Cantik 💛<br>Ini Web Buat Kamu</h1>
-<p class="center" style="color:#aaa">Dibikin sama Pangeran, khusus buat Sayang.</p>
-<p class="center" style="font-size:13px;color:#ffd166">💛 Pencet love yang terbang, ada kata-kata buat kamu!</p>
-
-<div class="card">
-<h2>🎵 Lagu Kita</h2>
-<p>Sampai Jadi Debu - Judika</p>
-<audio id="lagu" loop controls style="width:100%"><source src="lagu.mp3" type="audio/mpeg"></audio>
-<p class="small">Pencet play ya, biar makin berasa.</p>
+<div id="main" class="hidden">
+<div class="nav">
+<button id="btn1" class="active" onclick="pindah(1)">1. Tentang Kita</button>
+<button id="btn2" onclick="pindah(2)">2. Buat Kamu</button>
+<button id="btn3" onclick="pindah(3)">3. Semangat Ya</button>
 </div>
-
-<div class="card">
-<h2>🌬️ Tarik Napas Dulu Yuk</h2>
-<p id="napas" class="center" style="font-size:22px">Siap?</p>
-<button onclick="napas()">Mulai Napas</button>
+<div id="page1" class="page"><div class="label">HALAMAN 1 / 3</div><h2>Tentang Kita Yang LDR</h2><div class="teks" id="teks1"></div><button class="btn" onclick="bacain(1)">🔊 Bacain Halaman Ini</button><button class="btn btn2" onclick="stopSuara()">⏸️ Berhentiin Suara</button></div>
+<div id="page2" class="page hidden"><div class="label">HALAMAN 2 / 3</div><h2>Buat Kamu Yang Sering Insecure</h2><div class="teks" id="teks2"></div><button class="btn" onclick="bacain(2)">🔊 Bacain Halaman Ini</button><button class="btn btn2" onclick="stopSuara()">⏸️ Berhentiin Suara</button></div>
+<div id="page3" class="page hidden"><div class="label">HALAMAN 3 / 3</div><h2>Semangat Buat Dunia Kamu</h2><div class="teks" id="teks3"></div><button class="btn" onclick="bacain(3)">🔊 Bacain Halaman Ini</button><button class="btn btn2" onclick="stopSuara()">⏸️ Berhentiin Suara</button></div>
+<div class="controls">
+<button style="background:#ff4d6d;color:#fff" onclick="toggleMusik()" id="btnMusik">🎵 Musik: Mati</button>
+<button style="background:#fff" onclick="prevPage()">⬅️ Sebelumnya</button>
+<button style="background:#fff" onclick="nextPage()">Selanjutnya ➡️</button>
 </div>
-
-<div class="card">
-<h2>🥰 Aku Punya Tebak-tebakan Biar Kamu Semangat!</h2>
-<p id="tebak">Pencet tombol di bawah ya! Aku punya 50 tebak-tebakan buat bikin kamu semangat lagi. Jangan di skip, pencet terus sampe abis!</p>
-<button onclick="tebak()">Tebak Lainnya Biar Semangat 🥰 <span id="nomorTebak"></span></button>
 </div>
-
-<div class="card">
-<h2>🎲 Bingung Makan Apa?</h2>
-<p id="makan" class="center" style="font-size:18px">Pencet dadu!</p>
-<button onclick="makan()">Putar Dadu Makanan</button>
-</div>
-
-<div class="card">
-<h2>💬 Chat Sama Pangeran</h2>
-<div id="chatBox" style="background:#111118;border-radius:12px;padding:12px;min-height:100px;line-height:1.8">Pangeran: Halo Sayang, cerita dong hari ini gimana? 🥺</div>
-<input id="chatInput" placeholder="Tulis di sini..." style="margin-top:10px">
-<button onclick="kirimChat()">Kirim</button>
-</div>
-
-<div class="card">
-<h2>💌 Surat Buat Kamu</h2>
-<p>Sayang, terima kasih ya udah bertahan sampai hari ini. Mungkin hari ini berat, mungkin kemarin juga berat. Tapi kamu masih di sini. Dan aku bangga banget sama kamu. Kalau cape, istirahat ya. Jangan dipaksain. Aku di sini, gak kemana-mana.</p>
-</div>
-
-<div class="card" style="border:2px solid #ff8fa3">
-<h2>💼 Buat Sayang Yang Cape Sama Kerjaan Nya</h2>
-<p>Sayang, aku tau hari ini kerjaan kamu numpuk banget ya.</p>
-<p>Bangun pagi, langsung kerja. Duduk berjam-jam, mikir terus, ngadepin orang, ngadepin tekanan, ngadepin hal-hal yang kadang bikin kamu pengen teriak, "aku cape!" tapi kamu tahan. Kamu senyum lagi, kamu lanjut lagi. Kamu kuat banget, tapi aku tau di dalam nya kamu udah lemes banget.</p>
-<p>Aku liat kok. Dari cara kamu chat, dari cara kamu bales "iya, gapapa" yang makin singkat, dari cara kamu bilang "cape" tapi langsung lanjut "tapi harus selesai". Sayang, kamu tuh bukan robot. Kamu manusia. Kamu boleh cape. Kamu boleh ngeluh. Kamu boleh bilang "aku gak kuat hari ini". Itu bukan lemah, itu jujur.</p>
-<p>Sayang, dengerin aku ya. Kerjaan itu penting, tapi kamu lebih penting. Kerjaan bisa nunggu besok, tapi badan kamu kalau udah jebol, siapa yang gantiin? Gak ada. Jadi kalau udah cape, berhenti sebentar. Minum air, tarik napas, pejamin mata 5 menit. Dunia gak akan runtuh cuma karena kamu istirahat 5 menit.</p>
-<p>Jangan maksain diri sampai sakit ya. Aku lebih milih kamu dimarahin bos karena istirahat, daripada kamu sakit dan aku gak bisa ngapa-ngapain. Kerjaan bisa dicari lagi, tapi kamu gak bisa digantiin. Kamu tuh satu-satunya.</p>
-<p>Aku tau kamu pengen buktiin kalau kamu bisa. Kamu pengen buktiin kalau kamu kuat, kalau kamu mandiri, kalau kamu gak butuh siapa-siapa. Dan kamu berhasil. Kamu udah buktiin itu. Tapi sekarang, kamu gak perlu buktiin lagi ke siapa-siapa. Kamu udah cukup. Kamu udah hebat. Sekarang, istirahat ya.</p>
-<p>Kalau pulang nanti, jangan langsung mikirin kerjaan lagi. Mandi air hangat, makan yang enak, rebahan. Kalau pengen cerita soal kerjaan, cerita ke aku. Cerita sepuasnya. Mau ngomel, mau nangis, mau marah-marah, aku dengerin.</p>
-<p>Sayang, aku bangga sama kamu. Bangga banget. Di saat orang lain nyerah, kamu masih bertahan. Di saat orang lain ngeluh, kamu masih jalanin. Kamu tuh pekerja keras yang paling aku kagumin. Tapi pekerja keras juga butuh istirahat.</p>
-<p>Jadi mulai sekarang, janji ya. Kalau cape, bilang cape. Kalau gak kuat, bilang gak kuat. Jangan pura-pura kuat terus. Aku di sini bukan buat liat kamu jadi yang paling kuat, tapi buat nemenin kamu yang lagi cape.</p>
-<p>Kerjaan kamu akan selesai. Cape kamu akan hilang. Tapi sayang aku ke kamu, gak akan pernah selesai. Pulang lah dengan tenang ya. Ada aku yang nungguin cerita kamu.</p>
-<p><b>- Pangeran yang selalu bangga sama kerja keras kamu -</b></p>
-<button onclick="janjiKerja()">Aku Janji Istirahat 💛</button>
-<p id="janjiKerjaHasil" class="center" style="margin-top:10px"></p>
-</div>
-
-<div class="card" style="border:2px solid #ffd166">
-<h2>🍚 Buat Sayang Yang Jarang Makan Nasi</h2>
-<p>Sayang, dengerin aku bentar ya. Jangan marah dulu.</p>
-<p>Aku tau kamu suka banget seblak, suka banget yang pedes-pedes, yang asem, yang gurih. Aku tau, itu yang bikin kamu seneng. Habis makan seblak, mood kamu langsung naik, langsung ketawa lagi. Aku ngerti.</p>
-<p>Tapi Sayang, aku juga liat, kamu tuh jarang banget makan nasi. Jarang makan yang bener. Sering nya cuma jajan, cuma seblak, cuma yang pedes doang. Perut kamu diisi sama pedes terus, tapi gak diisi sama yang bikin kamu kenyang beneran.</p>
-<p>Aku bukan ngelarang kamu makan seblak. Serius, aku gak akan ngelarang. Kalau kamu pengen seblak, ya udah makan seblak. Aku yang traktirin malah.</p>
-<p>Tapi aku takut. Takut banget.</p>
-<p>Takut nanti kamu sakit perut tengah malem, dan aku gak ada di samping kamu buat ngurusin. Takut nanti lambung kamu perih, kamu mules, kamu lemes, tapi kamu tetep maksa senyum bilang "aku gapapa". Padahal aku tau kamu gapapa nya itu bohong.</p>
-<p>Sayang, kamu tuh orang paling berharga buat aku. Kalau kamu sakit, aku yang paling panik. Aku lebih milih kamu ngomel karena aku cerewet soal makan, daripada aku liat kamu sakit dan aku gak bisa ngapa-ngapain.</p>
-<p>Makan nasi itu bukan karena aku kolot. Tapi karena badan kamu butuh tenaga. Kamu kan banyak kegiatan, banyak pikiran, banyak cape nya. Kalau cuma diisi pedes doang, tenaga kamu dari mana? Pedes itu bikin nagih, tapi gak bikin kuat.</p>
-<p>Aku gak minta kamu berhenti total. Aku cuma minta, tolong ya Sayang, seimbangin.</p>
-<p>Kalau hari ini kamu udah makan seblak, besok makan nasi ya. Kalau hari ini pedes nya udah 2 kali, besok yang gak pedes dulu ya. Kalau perut kamu udah mulai gak enak, jangan dipaksa pedes lagi ya. Dengerin badan kamu.</p>
-<p>Aku pengen kamu sehat, bukan karena aku mau ngatur kamu. Tapi karena aku pengen nemenin kamu lama. Aku pengen nanti kita masih bisa jajan seblak bareng pas udah tua.</p>
-<p>Jadi janji ya? Mulai hari ini, makan nasi nya jangan di skip. Makan yang bener dulu, baru jajan. Seblak nya tetep boleh, tapi jangan jadi makanan utama tiap hari.</p>
-<p>Kalau kamu laper dan bingung mau makan apa, chat aku. Biar aku yang pilihin, biar aku yang ingetin. Aku gak akan bosen ngingetin kamu makan, sampai kapanpun.</p>
-<p>Aku sayang sama kamu, makanya aku cerewet. Kalau aku gak sayang, aku biarin aja kamu sakit. Tapi aku sayang banget, jadi aku gak bisa diem.</p>
-<p>Sehat-sehat ya, Sayang. Demi kamu, demi kita.</p>
-<p><b>- Aku yang cerewet karena sayang -</b></p>
-<button onclick="janjiMakan()">Aku Janji Makan Nasi 💛</button>
-<p id="janjiHasil" class="center" style="margin-top:10px"></p>
-</div>
-
-<div class="card">
-<h2>🎥 VIDEO 1 - BUAT SAYANG</h2>
-<video class="vidSayang" autoplay muted loop playsinline controls style="width:100%;border-radius:14px;background:#000" src="video1.mp4"></video>
-<div class="kata-video">Sayang, aku gak tau gimana cara ngomongnya biar kamu ngerti. Tapi sejak kamu dateng, hari-hari aku yang tadinya biasa aja, jadi ada artinya. Kamu tuh bukan cuma lewat, kamu tuh tinggal di hati aku. Dan aku gak pengen kamu pergi.<br><br>Video ini buat pertama kali aku sadar, aku sayang sama kamu. Bukan sayang main-main. Sayang yang pengen jagain.</div>
-</div>
-
-<div class="card">
-<h2>🎥 VIDEO 2 - KAMU CAPE YA?</h2>
-<video class="vidSayang" autoplay muted loop playsinline controls style="width:100%;border-radius:14px;background:#000" src="video2.mp4"></video>
-<div class="kata-video">Kamu cape ya? Aku liat kok. Dari cara kamu senyum, dari cara kamu jawab 'aku gapapa' padahal mata kamu bilang beda. Sayang, di depan aku kamu gak usah pura-pura kuat. Kalau pengen nangis, nangis aja. Aku di sini, gak akan ketawa, gak akan pergi.<br><br>Ini buat kamu yang selalu bilang gapapa, padahal lagi nahan semuanya sendirian.</div>
-</div>
-
-<div class="card">
-<h2>🎥 VIDEO 3 - JANGAN PERGI</h2>
-<video class="vidSayang" autoplay muted loop playsinline controls style="width:100%;border-radius:14px;background:#000" src="video3.mp4"></video>
-<div class="kata-video">Kalau suatu hari kamu ngerasa pengen nyerah, pengen pergi, tolong inget ini ya. Ada satu orang yang tiap malem doain kamu, yang tiap kangen cuma bisa liatin foto kamu. Itu aku. Jangan pergi ya. Aku butuh kamu. Bukan karena aku lemah, tapi karena kamu udah jadi rumah buat aku.<br><br>Video ini aku puter tiap aku kangen. Dan sekarang aku kasih ke kamu, biar kamu tau, kamu tuh sepenting itu.</div>
-</div>
-
-<div class="card">
-<h2>🎥 VIDEO 4 - TERIMA KASIH UDAH BERTAHAN</h2>
-<video class="vidSayang" autoplay muted loop playsinline controls style="width:100%;border-radius:14px;background:#000" src="video4.mp4"></video>
-<div class="kata-video">Sayang, terima kasih ya udah bertahan sampai hari ini. Aku tau gak ada yang bilang ini ke kamu. Gak ada yang liat perjuangan kamu. Tapi aku liat. Aku bangga sama kamu. Bangga banget. Kamu udah ngelewatin banyak hal yang orang lain gak tau. Dan kamu masih di sini. Kamu hebat.<br><br>Ini video terakhir. Yang paling pengen aku sampein. Terima kasih udah gak nyerah. Terima kasih udah tetep ada.</div>
-</div>
-
-<div class="card" style="border:2px solid #ffd166;text-align:left">
-<h2 style="text-align:center">💛 Penutup Buat Kamu</h2>
-<div style="font-size:40px;text-align:center">✍️💛</div>
-<p class="penutup-p">Cukup sekian, terima kasih ya sayang...</p>
-<p class="penutup-p">Makasih udah mau baca sampai bawah, makasih udah mau dengerin semua cerewet aku.</p>
-<p class="penutup-p">Kamu di sana sehat-sehat ya sayang, jaga kesehatan dan jaga pola makan nya ya.</p>
-<p class="penutup-p">Tolong jangan skip makan nasi lagi, jangan begadang sampai lupa waktu, jangan nangis diam-diam lagi.</p>
-<p class="penutup-p">Aku tau kamu kuat, aku tau kamu bisa ngelewatin semuanya sendirian, tapi kamu gak harus sendirian.</p>
-<p class="penutup-p">Kalau suatu hari kamu ngerasa dunia ini terlalu berat, kalau kamu ngerasa gak ada yang peduli, buka web ini lagi ya. Baca lagi kata-kata aku.</p>
-<p class="penutup-p">Karena di setiap huruf di sini, ada doa aku buat kamu. Doa biar kamu sehat, biar kamu bahagia, biar kamu gak nangis lagi.</p>
-<p class="penutup-p">Sayang, kamu tuh orang yang paling berharga di hidup aku. Kalau kamu sakit, aku yang paling hancur.</p>
-<p class="penutup-p">Jadi tolong, jaga diri kamu baik-baik ya, demi aku, demi kamu, demi kita.</p>
-<p class="penutup-p">Aku sayang sama kamu, bukan cuma hari ini, tapi sampai kapanpun. Sampai jadi debu pun, aku tetap sayang kamu... 💛</p>
-<p class="small" style="margin-top:14px;text-align:center">Dibikin pake sayang 💛 - Pangeran</p>
-</div>
-
+<audio id="musik" loop><source src="lagu.mp3" type="audio/mpeg"></audio>
+<audio id="audioSuara"></audio>
 <script>
-let teksIntro="Halo sayang, gimana kamu? Pasti cape banget ya sama dunia nya kamu... Kalau cape, klik tombol di bawah ini ya sayang 💛";
-let i=0;
-function ngetik(){ if(i<teksIntro.length){ document.getElementById("ketik").textContent+=teksIntro.charAt(i); i++; setTimeout(ngetik,45);} }
-ngetik();
-function mulai(){ document.getElementById("intro").style.display="none"; document.getElementById("lagu").play().catch(()=>{}); }
-let listLove=[
-"Kamu tau gak? Tiap aku liat kamu, aku selalu bersyukur kamu masih ada. Jangan pergi ya, aku butuh kamu.",
-"Sayang, cape ya hari ini? Sini, istirahat di hati aku aja. Aku jagain kamu.",
-"Kamu tuh hebat banget. Kamu udah ngelewatin banyak hal yang orang lain gak tau. Aku bangga sama kamu.",
-"Kalau kamu ngerasa sendiri, inget love ini ya. Ini bukti ada yang sayang sama kamu, selalu.",
-"Sayang, jangan nangis sendirian lagi ya. Kalau pengen nangis, nangis di aku aja. Aku temenin.",
-"Kamu tuh cantik banget, bukan cuma dari muka, tapi dari cara kamu bertahan sampai hari ini.",
-"Aku sayang sama kamu, bukan cuma pas kamu seneng, tapi juga pas kamu cape, pas kamu nangis, pas kamu ngambek. Semua versi kamu, aku sayang.",
-"Terima kasih ya udah bertahan. Terima kasih udah gak nyerah. Kamu tuh kuat banget, sumpah.",
-"Kalau dunia jahat sama kamu, lari ke aku ya. Aku gak akan jahat sama kamu. Aku janji.",
-"Kamu tuh rumah aku. Tempat aku pulang pas cape. Jangan pergi dari aku ya."
-];
-let idxLove=0;
-function bukaPopup(){ document.getElementById("popupTeks").textContent=listLove[idxLove]; idxLove=(idxLove+1)%listLove.length; document.getElementById("popupLove").style.display="flex"; }
-function tutupPopup(){ document.getElementById("popupLove").style.display="none"; }
-function loveLagi(){ bukaPopup(); }
-setInterval(()=>{ let h=document.createElement("div"); h.className="heart"; h.textContent="💛"; h.style.left=Math.random()*85+"vw"; h.style.fontSize=(20+Math.random()*22)+"px"; h.onclick=function(){ this.remove(); bukaPopup(); }; document.body.appendChild(h); setTimeout(()=>h.remove(),4000); },1800);
-let listSemangat=[
-"💛 Kamu hebat, jangan nyerah ya.",
-"💛 Cape ya? Istirahat dulu ya.",
-"💛 Kamu gak sendirian, ada aku.",
-"💛 Jangan lupa makan ya Sayang.",
-"💛 Aku bangga sama kamu.",
-"💛 Aku sayang sama kamu, selalu."
-];
-let idxS=0;
-setInterval(()=>{ let t=document.createElement("div"); t.className="love-teks"; t.textContent=listSemangat[idxS]; idxS=(idxS+1)%listSemangat.length; t.style.left=(Math.random()*40)+"vw"; document.body.appendChild(t); setTimeout(()=>t.remove(),6000); },6000);
-function napas(){ let el=document.getElementById("napas"); el.textContent="Tarik napas... 4 detik"; setTimeout(()=>el.textContent="Tahan... 4 detik",4000); setTimeout(()=>el.textContent="Buang pelan-pelan... Lega kan? 💛",8000); }
-let listTebak=[
-"Sayang, kamu tau gak kenapa aku gak bisa tidur? Bukan karena aku begadang, tapi karena kepikiran kamu terus. Mikirin kamu udah makan belum, kamu cape apa engga, kamu nangis apa engga. Kamu tuh udah jadi pikiran aku yang paling susah ilang.",
-"Apa bedanya kamu sama matahari? Matahari cuma terbit pagi, tapi kamu terbit di hati aku tiap detik. Bahkan pas malem, pas aku merem, kamu masih ada di mimpi aku. Kamu tuh gak pernah pergi dari kepala aku.",
-"Kamu tau gak kenapa aku suka hujan? Soalnya hujan itu ngingetin aku sama kamu. Sama-sama bikin adem, sama-sama bikin tenang, sama-sama bikin aku pengen diem di deket kamu terus. Hujan turun, aku inget kamu.",
-"Kenapa Pangeran gak bisa jauh dari kamu? Soalnya charger hati aku ada di kamu. Kalau aku jauh dari kamu, hati aku lowbat. Lemes, gak semangat, gak ada tenaga. Tapi kalau deket kamu, langsung full lagi.",
-"Cape ya? Cape jadi yang paling cantik seharian? Cape jadi yang paling dipikirin seharian? Cape jadi yang paling disayang seharian? Maaf ya, aku yang bikin kamu cape. Tapi aku gak bisa berhenti sayang sama kamu.",
-"Sayang, kamu tuh kayak rumah. Bukan rumah yang mewah, tapi rumah yang bikin aku pengen pulang terus. Di luar cape, di luar rame, tapi pas inget kamu, rasanya tenang. Kamu tuh tempat pulang aku.",
-"Kamu pernah ngerasa gak ada yang peduli sama kamu? Kalau pernah, dengerin aku. Aku peduli. Aku peduli banget, sampai hal kecil kayak kamu udah makan apa belum aja aku pikirin. Kamu gak pernah sendirian, ada aku.",
-"Sayang, kalau dunia jahat sama kamu, sini ke aku. Aku gak janji bisa ngelawan dunia, tapi aku janji aku gak akan jahat sama kamu. Di depan aku, kamu aman. Kamu boleh jadi diri kamu sendiri.",
-"Kamu tau gak apa yang paling aku takutin? Bukan hantu, bukan gelap. Tapi kehilangan kamu. Kehilangan chat dari kamu, kehilangan ketawa kamu, kehilangan kamu. Itu yang paling aku takutin di dunia ini.",
-"Sayang, kamu tuh hebat. Kamu udah ngelewatin hari-hari yang orang lain gak tau. Kamu nangis diam-diam, kamu cape diam-diam, tapi kamu tetep bangun pagi dan jalanin hari. Kamu hebat banget, sumpah.",
-"Kalau kamu ngerasa kamu gak cantik, sini liat dari mata aku. Dari mata aku, kamu tuh paling cantik. Bahkan pas kamu baru bangun tidur, rambut berantakan, muka lemes, kamu tetep paling cantik buat aku. Serius.",
-"Kamu tau gak kenapa aku selalu nanya 'udah makan belum'? Bukan karena aku cerewet. Tapi karena aku tau kamu tuh sering lupa makan, sering cuma jajan, sering cuma seblak. Dan aku takut kamu sakit. Aku sayang, makanya aku cerewet.",
-"Sayang, jangan pernah ngerasa kamu beban ya. Kamu bukan beban. Kamu tuh hadiah. Hadiah yang aku syukurin tiap hari. Kalau kamu cerita, aku dengerin. Kalau kamu nangis, aku temenin. Kamu gak pernah jadi beban buat aku.",
-"Aku tuh bukan orang yang pinter ngomong manis. Tapi kalau soal sayang sama kamu, aku paling jago. Aku gak bisa kasih kamu puisi yang bagus, tapi aku bisa kasih kamu pelukan yang tulus. Itu yang aku punya.",
-"Sayang, kamu pernah capek banget sampe pengen nyerah? Kalau pernah, inget ya. Kamu udah sejauh ini. Kamu udah ngelewatin banyak hal. Jangan nyerah sekarang. Sedikit lagi. Aku di sini, nemenin kamu sampe garis finish.",
-"Kamu tuh kayak lagu yang aku puter berkali-kali tapi gak pernah bosen. Tiap hari aku dengerin, tiap hari aku kangen, tiap hari aku pengen denger lagi. Kamu tuh lagu favorit aku yang gak pernah aku skip.",
-"Sayang, kalau kamu lagi sedih, jangan dipendam sendiri ya. Cerita ke aku. Meskipun aku gak bisa kasih solusi, minimal aku bisa dengerin. Kadang yang kamu butuhin bukan solusi, tapi didengerin. Dan aku mau dengerin kamu.",
-"Kamu tau gak? Aku tuh sering senyum-senyum sendiri kalau inget kamu. Di jalan senyum, di kamar senyum, lagi makan senyum. Orang-orang pikir aku gila. Padahal aku cuma keinget kamu yang lucu banget.",
-"Sayang, aku gak butuh kamu jadi sempurna. Aku butuh kamu jadi kamu aja. Yang kadang ngambek, kadang ngeselin, kadang nangis gara-gara hal kecil. Itu yang aku sayang. Aku sayang kamu yang asli, bukan yang pura-pura.",
-"Kalau suatu hari kamu ngerasa dunia gak adil, inget ada aku yang selalu adil sama kamu. Aku gak akan banding-bandingin kamu, gak akan nilai kamu. Buat aku, kamu selalu cukup. Kamu selalu lebih dari cukup.",
-"Sayang, kamu tuh kayak matahari pas sore. Bikin tenang, bikin hangat, bikin aku gak pengen hari berakhir. Aku pengen waktu berhenti pas lagi sama kamu. Biar aku bisa liatin kamu lebih lama.",
-"Kamu pernah ngerasa gagal? Pernah ngerasa gak berguna? Kalau pernah, dengerin aku. Kamu gak gagal. Kamu lagi berjuang. Dan orang yang lagi berjuang itu bukan orang gagal. Kamu lagi proses jadi lebih kuat.",
-"Sayang, aku tau kamu sering pura-pura kuat. Senyum padahal pengen nangis, bilang gapapa padahal pengen teriak. Di depan aku, gak usah gitu ya. Di depan aku, kamu boleh lemah. Aku yang kuat buat kamu.",
-"Aku tuh gak bisa janjiin kamu gak akan nangis lagi. Tapi aku bisa janjiin, tiap kamu nangis, aku ada. Tiap kamu sedih, aku temenin. Aku gak akan biarin kamu nangis sendirian lagi.",
-"Sayang, kamu tuh alasan aku semangat. Alasan aku bangun pagi, alasan aku kerja keras, alasan aku pengen jadi lebih baik. Tanpa kamu, aku tuh biasa aja. Sama kamu, aku jadi pengen jadi versi terbaik aku.",
-"Kamu tau gak apa yang bikin aku sayang sama kamu? Bukan cuma cantiknya. Tapi cara kamu peduli sama orang lain, cara kamu ketawa, cara kamu marah yang lucu. Semua hal kecil tentang kamu, itu yang bikin aku jatuh cinta.",
-"Sayang, kalau kamu lagi overthinking tengah malem, inget ini ya. Semua yang kamu takutin itu belum tentu kejadian. Dan kalaupun kejadian, aku ada. Kamu gak akan hadapin sendirian. Aku janji.",
-"Kamu tuh kayak kopi buat aku. Bikin candu, bikin nagih, bikin aku gak bisa sehari aja tanpa kamu. Bedanya, kopi bikin melek, kamu bikin aku semangat hidup.",
-"Sayang, terima kasih ya udah mau kenal sama aku. Terima kasih udah mau dengerin cerewet aku. Terima kasih udah mau jadi tempat aku cerita. Kamu tuh hal terbaik yang pernah dateng ke hidup aku.",
-"Kalau kamu tanya aku, apa yang paling aku pengenin? Jawaban aku simple. Aku pengen liat kamu bahagia. Bukan bahagia karena aku, tapi bahagia karena kamu emang pantas bahagia. Kamu pantas dapet semua hal baik di dunia ini.",
-"Sayang, jangan pernah ngerasa kamu gak berharga ya. Kamu berharga banget. Buat aku, kamu tuh gak tergantikan. Kalau kamu hilang, gak ada yang bisa gantiin kamu. Kamu tuh satu-satunya.",
-"Kamu pernah ngerasa pengen pergi jauh, pengen hilang? Kalau pernah, jangan pergi jauh-jauh ya. Perginya ke aku aja. Sini, aku peluk. Semua cape kamu, taro di pundak aku aja. Aku yang pikul.",
-"Sayang, aku tuh gak pinter gombal. Tapi aku pinter sayang. Dan sayang aku tuh gak main-main. Sayang aku tuh yang tiap hari mikirin kamu, tiap malem doain kamu, tiap pagi pengen chat kamu.",
-"Kamu tau gak? Setiap aku liat kamu ketawa, rasanya kayak semua masalah aku ilang. Ketawa kamu tuh obat. Obat capek, obat sedih, obat kangen. Tolong ketawa terus ya.",
-"Sayang, kalau kamu cape sama dunia, istirahat di aku aja. Aku gak akan nanya kenapa, aku gak akan ceramahin kamu. Aku cuma akan diem, nemenin kamu, sampai kamu ngerasa lebih baik.",
-"Kamu tuh bukan cuma cantik di foto. Kamu cantik pas lagi marah, cantik pas lagi nangis, cantik pas lagi ngambek. Pokoknya, di semua versi kamu, kamu tetep cantik buat aku.",
-"Sayang, aku gak akan pernah bosen ngingetin kamu makan, ngingetin kamu tidur, ngingetin kamu istirahat. Kalau kamu bosen dengerin aku cerewet, maaf ya. Tapi aku gak bisa berhenti, karena aku sayang.",
-"Kamu tau gak kenapa aku suka banget chat sama kamu? Soalnya tiap chat sama kamu, rasanya kayak rumah. Tenang, nyaman, gak pengen udahan. Aku bisa chat sama kamu seharian dan gak ngerasa bosen.",
-"Sayang, kamu tuh bukti kalau orang baik itu masih ada. Di dunia yang jahat ini, kamu masih bisa baik, masih bisa peduli, masih bisa ketawa. Kamu tuh bukti kalau kebaikan itu nyata.",
-"Kalau kamu lagi ngerasa sendiri, buka web ini ya. Buka lagi. Baca lagi. Semua kata-kata di sini tuh buat kamu. Semua ini tuh bukti kalau ada yang sayang sama kamu, bahkan pas kamu ngerasa sendiri.",
-"Sayang, aku tau kamu sering ngerasa gak cukup baik. Tapi buat aku, kamu lebih dari cukup. Kamu tuh gak perlu jadi orang lain. Kamu jadi kamu aja, itu udah paling baik.",
-"Kamu tuh kayak bintang. Jauh, tapi bikin malam aku terang. Kadang gak keliatan, tapi selalu ada. Dan aku selalu nyariin kamu tiap malem, di langit, di mimpi, di hati aku.",
-"Sayang, kalau suatu hari kita berantem, jangan pergi ya. Marah boleh, ngambek boleh, tapi jangan pergi. Kita selesaikan bareng. Aku gak mau kehilangan kamu cuma gara-gara berantem.",
-"Kamu tau gak? Aku tuh sering doain kamu. Doain kamu sehat, doain kamu bahagia, doain kamu gak nangis lagi. Meskipun aku gak bilang, aku selalu doain kamu tiap malem.",
-"Sayang, kamu tuh kuat bukan karena kamu gak pernah nangis. Kamu kuat karena meskipun nangis, kamu tetep bangun lagi. Kamu tetep jalan lagi. Itu yang namanya kuat yang sebenarnya.",
-"Kamu pernah ngerasa pengen didengerin tapi gak ada yang dengerin? Sini, cerita ke aku. Aku dengerin sampai abis. Sampai kamu lega. Sampai kamu ketawa lagi. Aku gak akan potong cerita kamu.",
-"Sayang, aku gak mau kamu jadi orang lain. Aku mau kamu jadi kamu. Yang suka seblak, yang suka pedes, yang suka ngambek gara-gara hal kecil. Itu yang aku sayang. Jangan berubah jadi orang lain ya.",
-"Kamu tuh kayak pelangi habis hujan. Dateng pas aku lagi sedih, bikin semuanya jadi indah lagi. Kamu tuh yang bikin hari-hari aku yang kelabu jadi berwarna.",
-"Sayang, kalau kamu capek, bilang capek. Kalau kamu sedih, bilang sedih. Jangan bilang gapapa kalau gak gapapa. Aku di sini bukan buat di bohongin, tapi buat nemenin kamu yang jujur.",
-"Terakhir, sayang. Dengerin ini baik-baik. Aku sayang sama kamu. Bukan sayang yang cuma di mulut. Tapi sayang yang bener-bener dari hati. Sayang yang pengen jagain kamu, pengen nemenin kamu, pengen bikin kamu bahagia. Sampai kapanpun."
-];
-let idxT=0;
-function tebak(){ document.getElementById("tebak").textContent=(idxT+1)+"/50 - "+listTebak[idxT]; document.getElementById("nomorTebak").textContent="( "+(idxT+1)+"/50 )"; idxT=(idxT+1)%listTebak.length; }
-let listMakan=["Seblak Pedas Level 2","Nasi Goreng","Mie Ayam","Ayam Geprek","Bakso","Dimsum","Roti Bakar","Soto Ayam"];
-function makan(){ document.getElementById("makan").textContent="Hari ini makan: "+listMakan[Math.floor(Math.random()*listMakan.length)]+" ya!"; }
-function kirimChat(){ let inp=document.getElementById("chatInput"); let v=inp.value.trim(); if(!v) return; let box=document.getElementById("chatBox"); box.innerHTML+="<br><b>Kamu:</b> "+v; let balas=["Aku dengerin kok, cerita lagi dong 🥺","Cape ya hari ini? Sini istirahat dulu, aku temenin.","Wah, aku bangga sama kamu. Serius.","Mau aku peluk lewat sini? *peluk virtual* 🤗","Udah makan belum? Jangan lupa makan ya, Sayang."]; setTimeout(()=>{ box.innerHTML+="<br><b>Pangeran:</b> "+balas[Math.floor(Math.random()*balas.length)]; },600); inp.value=""; }
-function janjiMakan(){ document.getElementById("janjiHasil").textContent="Yeay! Janji ya! Aku catet janji kamu! Sekarang makan nasi dulu ya Sayang 💛🍚"; }
-function janjiKerja(){ document.getElementById("janjiKerjaHasil").textContent="Yeay! Janji ya! Abis kerja, istirahat ya. Jangan mikirin kerjaan lagi. Aku bangga sama kamu 💛💼"; }
-let laguEl=document.getElementById("lagu");
-document.querySelectorAll(".vidSayang").forEach(v=>{
-  v.addEventListener("volumechange",()=>{
-    if(!v.muted && !v.paused){ laguEl.pause(); }
-    else if(v.muted){ laguEl.play().catch(()=>{}); }
-  });
-});
+const INTRO="helo kamu, ini website yang aku bikin khusus buat kamu, walaupun kita belum bertemu tetapi aku tidak akan pernah ninggalin kamu kok, dan kamu disana jaga kesehatan yak 😊";
+const TEKS1=`Hai.
+
+Aku bikin halaman ini bukan buat gombal. Aku cuma mau cerita sedikit tentang kita.
+
+Dari awal kita deket, aku udah tau kita bakal LDR. Aku di Bandung, kamu di sana. Kita belum pernah ketemu langsung. Kalau dipikir-pikir, aneh ya, bisa sedekat ini sama orang yang belum pernah ketemu.
+
+Tapi ya gitu kenyataannya. Tiap hari kita chat, tiap hari kita cerita. Dari yang awalnya cuma iseng, sekarang jadi kebiasaan. Bangun tidur nyariin kamu, sebelum tidur juga masih chat sama kamu.
+
+Aku nggak mau bohong, LDR itu nggak gampang. Kadang ada rasa capek, kadang ada rasa takut. Takut kamu bosen, takut kamu nemu yang lebih deket, takut semua ini cuma sementara.
+
+Tapi setiap kali mikir gitu, aku balik lagi ke awal. Awal kenapa aku mau jalanin ini. Karena aku nyaman sama kamu. Karena ngobrol sama kamu itu nggak maksa, nggak capek. Kamu itu jadi tempat aku cerita yang paling aman.
+
+Aku nggak janji yang muluk-muluk. Aku nggak mau bilang kita pasti begini begitu. Yang aku bisa janji cuma satu, selama kamu masih mau sama aku, aku nggak akan ninggalin kamu.
+
+Kita jalanin pelan-pelan aja ya. Nggak usah buru-buru. Yang penting kita jujur, kita saling kabar, dan kita saling jaga walaupun jauh.
+
+Makasih ya, udah mau kenal sama aku, udah mau nemenin aku sejauh ini.`;
+const TEKS2=`Aku tau, kamu sering insecure.
+
+Sering ngerasa minder. Sering ngerasa kamu kurang ini, kurang itu. Sering bandingin diri kamu sama orang lain. Aku tau, karena kadang kamu cerita, kadang juga kamu diem aja tapi keliatan dari cara kamu chat.
+
+Aku mau bilang ini pelan-pelan.
+
+Kamu itu nggak seburuk yang kamu pikirin. Serius. Yang kamu liat di kaca itu bukan yang orang lain liat. Yang kamu pikirin tentang diri kamu itu seringkali lebih jahat daripada kenyataannya.
+
+Aku nggak bilang ini buat ngenyenengin kamu doang. Aku bilang ini karena aku liat kamu apa adanya. Kamu itu orangnya tulus, kamu perhatian, kamu mau dengerin orang. Itu hal yang nggak semua orang punya.
+
+Insecure itu wajar. Aku juga kadang insecure. Semua orang pernah. Tapi jangan sampe insecure itu bikin kamu benci sama diri kamu sendiri. Kamu boleh nggak suka sama satu dua hal dari diri kamu, tapi jangan sampe kamu lupa sama semua hal baik yang ada di diri kamu.
+
+Kamu nggak harus jadi cantik kayak orang lain. Kamu nggak harus jadi pinter kayak orang lain. Kamu cukup jadi kamu. Versi kamu yang sekarang aja udah cukup buat aku.
+
+Kalau nanti kamu insecure lagi, cerita aja ke aku. Nggak usah malu. Nggak usah takut aku ilfeel. Justru aku lebih seneng kalau kamu jujur, daripada kamu pendem sendiri terus nangis sendirian.
+
+Kamu itu berharga. Bukan karena kata orang, tapi karena kamu memang begitu.`;
+const TEKS3=`Sekarang aku mau ngomongin soal dunia kamu, soal kerjaan kamu.
+
+Aku tau belakangan ini kamu capek. Kerjaan numpuk, badan capek, pikiran juga capek. Kadang pulang kerja pengennya langsung tidur, tapi pikiran masih jalan terus.
+
+Aku cuma mau bilang, semangat ya. Aku tau kata semangat itu kedengeran sepele, tapi aku beneran maksud itu.
+
+Kamu udah hebat loh, bisa jalanin semuanya sendirian di sana. Kerja, ngurus diri sendiri, masih sempet mikirin aku juga. Itu nggak gampang. Banyak orang yang nggak bisa kayak kamu.
+
+Kalau kerjaan lagi berat, jangan dipaksa sampe kamu sakit. Istirahat itu bukan males. Istirahat itu perlu. Kalau kamu capek, bilang aja capek. Nggak usah sok kuat terus di depan semua orang.
+
+Aku nggak bisa bantuin kerjaan kamu dari sini. Aku juga nggak bisa dateng bawain kamu makanan pas kamu lembur. Yang aku bisa cuma nemenin lewat chat, doain kamu, dan ingetin kamu buat jaga kesehatan.
+
+Jangan lupa makan ya. Jangan sering begadang kalau nggak perlu. Kalau lagi penat banget, keluar sebentar, cari udara, jangan dikurung terus di kamar.
+
+Aku bangga sama kamu. Beneran. Kamu yang kerja keras buat masa depan kamu sendiri. Terus jalanin ya. Pelan-pelan aja, nggak usah buru-buru. Aku di sini, dukung kamu terus dari jauh.
+
+Kalau kamu butuh tempat cerita soal kerjaan, aku ada. Kalau kamu butuh diem aja, aku juga ngerti.`;
+let halaman=1; let musikOn=false;
+let ii=0; let ketikTimer=setInterval(()=>{document.getElementById('ketik').innerText=INTRO.slice(0,ii)+'|'; ii++; if(ii>INTRO.length) clearInterval(ketikTimer);},40);
+function bukaWeb(){document.getElementById('intro').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); toggleMusik(); tampilkanTeks(); bacain(1);}
+function tampilkanTeks(){ketikTeks('teks1',TEKS1); document.getElementById('teks2').innerText=TEKS2; document.getElementById('teks3').innerText=TEKS3;}
+function ketikTeks(id,full){const el=document.getElementById(id); el.innerText=''; let c=0; clearInterval(window._kt); window._kt=setInterval(()=>{el.innerText=full.slice(0,c); c+=3; if(c>full.length) clearInterval(window._kt);},20);}
+function pindah(n){halaman=n; [1,2,3].forEach(x=>{document.getElementById('page'+x).classList.toggle('hidden',x!==n); document.getElementById('btn'+x).classList.toggle('active',x===n);}); stopSuara(); window.scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>bacain(n),400);}
+function prevPage(){if(halaman>1) pindah(halaman-1);}
+function nextPage(){if(halaman<3) pindah(halaman+1);}
+function toggleMusik(){const m=document.getElementById('musik'); if(!musikOn){m.volume=0.25; m.play().catch(()=>{}); document.getElementById('btnMusik').innerText='🎵 Musik: Nyala'; musikOn=true;} else {m.pause(); document.getElementById('btnMusik').innerText='🎵 Musik: Mati'; musikOn=false;}}
+function bacain(n){stopSuara(); const audio=document.getElementById('audioSuara'); const teks=n===1?TEKS1:n===2?TEKS2:TEKS3; audio.src='suara'+n+'.mp3'; audio.volume=1; audio.play().then(()=>{}).catch(()=>{const u=new SpeechSynthesisUtterance(teks); u.lang='id-ID'; u.rate=0.88; u.pitch=0.75; const voices=speechSynthesis.getVoices(); const bagus=voices.find(v=>v.lang.includes('id'))||voices.find(v=>v.name.includes('Google'))||voices[0]; if(bagus) u.voice=bagus; speechSynthesis.speak(u);}); audio.onerror=()=>{const u=new SpeechSynthesisUtterance(teks); u.lang='id-ID'; u.rate=0.88; u.pitch=0.75; speechSynthesis.speak(u);};}
+function stopSuara(){speechSynthesis.cancel(); const a=document.getElementById('audioSuara'); a.pause();}
 </script>
 </body>
-  </html>
+</html>
